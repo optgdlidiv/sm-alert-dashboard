@@ -1,0 +1,1895 @@
+{
+ "source": "DLI WTT 98 (01.01.2026)",
+ "note": "code = as printed in the WTT; aliases = code used in the board timetable where different",
+ "aliases": {
+  "HNZM": "NZM",
+  "CPYZ": "CYZ",
+  "KMWS": "KWMD",
+  "DRHN": "DHRN",
+  "GEBN": "GLBN",
+  "HPP": "HHP",
+  "HID": "HIND",
+  "MKL": "MKLI",
+  "NO": "NOLI",
+  "TIQ": "TIK",
+  "TJNR": "TNJR",
+  "BCC": "BTCC",
+  "BPNL": "DSBP",
+  "PNLB": "DSBP",
+  "APNL": "DSAP",
+  "PNLA": "DSAP"
+ },
+ "sections": [
+  {
+   "no": 1,
+   "name": "Chipyana Buzurg - Ghaziabad - Anand Vihar - Delhi - New Delhi",
+   "wtt_page": 148,
+   "stations": [
+    {
+     "code": "HNZM",
+     "name": "Hazrat Nizamuddin",
+     "type": "station"
+    },
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    },
+    {
+     "code": "CSB",
+     "name": "Shivaji Bridge",
+     "type": "station"
+    },
+    {
+     "code": "TKJ",
+     "name": "Tilak Bridge",
+     "type": "station"
+    },
+    {
+     "code": "MWC",
+     "name": "Mandawli Chander Vihar Halt",
+     "type": "station"
+    },
+    {
+     "code": "ANVR",
+     "name": "Anand Vihar Halt",
+     "type": "station"
+    },
+    {
+     "code": "CNJ",
+     "name": "Chander Nagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "BPNL",
+     "name": "B-Panel",
+     "type": "cabin"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "DSA",
+     "name": "Delhi Shahdara",
+     "type": "station"
+    },
+    {
+     "code": "VVB",
+     "name": "Vivek Vihar",
+     "type": "station"
+    },
+    {
+     "code": "APNL",
+     "name": "A-Panel",
+     "type": "cabin"
+    },
+    {
+     "code": "ANVT",
+     "name": "Anand Vihar Terminal",
+     "type": "station"
+    },
+    {
+     "code": "SBB",
+     "name": "Sahibabad Jn",
+     "type": "station"
+    },
+    {
+     "code": "GZB",
+     "name": "Ghaziabad Jn",
+     "type": "station"
+    },
+    {
+     "code": "CPYZ",
+     "name": "Chipyana Buzurg",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "name": "Palwal - Nizamuddin - New Delhi - Delhi",
+   "wtt_page": 202,
+   "stations": [
+    {
+     "code": "DEE",
+     "name": "Delhi Sarai Rohilla",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    },
+    {
+     "code": "CSB",
+     "name": "Shivaji Bridge",
+     "type": "station"
+    },
+    {
+     "code": "TKJ",
+     "name": "Tilak Bridge",
+     "type": "station"
+    },
+    {
+     "code": "HNZM",
+     "name": "Hazrat Nizamuddin",
+     "type": "station"
+    },
+    {
+     "code": "OKA",
+     "name": "Okhla",
+     "type": "station"
+    },
+    {
+     "code": "TKD",
+     "name": "Tuglakabad",
+     "type": "station"
+    },
+    {
+     "code": "TKDC",
+     "name": "Junction Cabin",
+     "type": "cabin"
+    },
+    {
+     "code": "FDB",
+     "name": "Faridabad",
+     "type": "station"
+    },
+    {
+     "code": "FDN",
+     "name": "Faridabad Town",
+     "type": "station"
+    },
+    {
+     "code": "BVH",
+     "name": "Ballabgarh",
+     "type": "station"
+    },
+    {
+     "code": "PYLA",
+     "name": "Piala",
+     "type": "station"
+    },
+    {
+     "code": "AST",
+     "name": "Asaoti",
+     "type": "station"
+    },
+    {
+     "code": "PWL",
+     "name": "Palwal",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "name": "Nizamuddin - Nizamuddin (Ring Railway)",
+   "wtt_page": 248,
+   "stations": [
+    {
+     "code": "HNZM",
+     "name": "Hazrat Nizamuddin",
+     "type": "station"
+    },
+    {
+     "code": "PGMD",
+     "name": "Pragati Maidan",
+     "type": "station"
+    },
+    {
+     "code": "TKJ",
+     "name": "Tilak Bridge",
+     "type": "station"
+    },
+    {
+     "code": "CSB",
+     "name": "Shivaji Bridge",
+     "type": "station"
+    },
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "DKZ",
+     "name": "Delhi Kishanganj",
+     "type": "station"
+    },
+    {
+     "code": "VVKP",
+     "name": "Vivekanandpuri Halt",
+     "type": "station"
+    },
+    {
+     "code": "DBSI",
+     "name": "Daya Basti",
+     "type": "station"
+    },
+    {
+     "code": "SSB",
+     "name": "Shakurbasti",
+     "type": "station"
+    },
+    {
+     "code": "PTNR",
+     "name": "Patel Nagar",
+     "type": "station"
+    },
+    {
+     "code": "KRTN",
+     "name": "Kirti Nagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "NRVR",
+     "name": "Naraina Vihar",
+     "type": "station"
+    },
+    {
+     "code": "DLPI",
+     "name": "Delhi Inderpuri Halt",
+     "type": "station"
+    },
+    {
+     "code": "BRSQ",
+     "name": "Brar Square",
+     "type": "station"
+    },
+    {
+     "code": "SDPR",
+     "name": "S.P. Marg Halt",
+     "type": "station"
+    },
+    {
+     "code": "CNKP",
+     "name": "Chanakya Puri Halt",
+     "type": "station"
+    },
+    {
+     "code": "DSJ",
+     "name": "Delhi Safdarjang",
+     "type": "station"
+    },
+    {
+     "code": "SOJ",
+     "name": "Sarojini Nagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "LDCY",
+     "name": "Lodhi Colony",
+     "type": "station"
+    },
+    {
+     "code": "SWNR",
+     "name": "Sewa Nagar",
+     "type": "station"
+    },
+    {
+     "code": "LPNR",
+     "name": "Lajpat Nagar",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "name": "Rewari - Delhi - New Delhi",
+   "wtt_page": 255,
+   "stations": [
+    {
+     "code": "RE",
+     "name": "Rewari Jn",
+     "type": "station"
+    },
+    {
+     "code": "KMWS",
+     "name": "Kumbhawas Mundalia Halt",
+     "type": "station"
+    },
+    {
+     "code": "KIP",
+     "name": "Khalilpur",
+     "type": "station"
+    },
+    {
+     "code": "IHP",
+     "name": "Inchapuri",
+     "type": "station"
+    },
+    {
+     "code": "PTRD",
+     "name": "Pataudi Road",
+     "type": "station"
+    },
+    {
+     "code": "JSKA",
+     "name": "Jatula Jauri Sampka",
+     "type": "station"
+    },
+    {
+     "code": "TJNR",
+     "name": "Tajnagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "PT",
+     "name": "Patli",
+     "type": "station"
+    },
+    {
+     "code": "GHH",
+     "name": "Garhi Harsaru Jn",
+     "type": "station"
+    },
+    {
+     "code": "BDXT",
+     "name": "Basai Dhankot",
+     "type": "station"
+    },
+    {
+     "code": "GGN",
+     "name": "Gurgaon",
+     "type": "station"
+    },
+    {
+     "code": "BWSN",
+     "name": "Bijwasan",
+     "type": "station"
+    },
+    {
+     "code": "SMDP",
+     "name": "Shahbad Mohammadpur",
+     "type": "station"
+    },
+    {
+     "code": "PM",
+     "name": "Palam",
+     "type": "station"
+    },
+    {
+     "code": "DEC",
+     "name": "Delhi Cantt",
+     "type": "station"
+    },
+    {
+     "code": "PTNR",
+     "name": "Patel Nagar",
+     "type": "station"
+    },
+    {
+     "code": "DEE",
+     "name": "Delhi Sarai Rohilla",
+     "type": "station"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "name": "Garhi Harsaru - Farukh Nagar",
+   "wtt_page": 270,
+   "stations": [
+    {
+     "code": "GHH",
+     "name": "Garhi Harsaru Jn",
+     "type": "station"
+    },
+    {
+     "code": "STKW",
+     "name": "Sultanpur Kaliawas Halt",
+     "type": "station"
+    },
+    {
+     "code": "FN",
+     "name": "Farukh Nagar",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "name": "Rewari - Asthal Bohar - Rohtak",
+   "wtt_page": 271,
+   "stations": [
+    {
+     "code": "RE",
+     "name": "Rewari Jn",
+     "type": "station"
+    },
+    {
+     "code": "GKG",
+     "name": "Gokalgarh",
+     "type": "station"
+    },
+    {
+     "code": "PLHW",
+     "name": "Palhawas",
+     "type": "station"
+    },
+    {
+     "code": "MHRI",
+     "name": "Machhrauli",
+     "type": "station"
+    },
+    {
+     "code": "JHJ",
+     "name": "Jhajjar",
+     "type": "station"
+    },
+    {
+     "code": "DGHL",
+     "name": "Dighal",
+     "type": "station"
+    },
+    {
+     "code": "ABO",
+     "name": "Asthal Bohar",
+     "type": "station"
+    },
+    {
+     "code": "ROK",
+     "name": "Rohtak Jn",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "name": "Bathinda - Delhi - New Delhi",
+   "wtt_page": 272,
+   "stations": [
+    {
+     "code": "BTI",
+     "name": "Bathinda Jn",
+     "type": "station"
+    },
+    {
+     "code": "BCC",
+     "name": "C-Cabin",
+     "type": "cabin"
+    },
+    {
+     "code": "KZW",
+     "name": "Kattar Singh Wala",
+     "type": "station"
+    },
+    {
+     "code": "KTF",
+     "name": "Kot Fateh",
+     "type": "station"
+    },
+    {
+     "code": "MASK",
+     "name": "Maiser Khana",
+     "type": "station"
+    },
+    {
+     "code": "MAUR",
+     "name": "Maur",
+     "type": "station"
+    },
+    {
+     "code": "KTKL",
+     "name": "Kotli Kalan",
+     "type": "station"
+    },
+    {
+     "code": "SSZ",
+     "name": "Saddasinghwala",
+     "type": "station"
+    },
+    {
+     "code": "MSZ",
+     "name": "Mansa",
+     "type": "station"
+    },
+    {
+     "code": "NPX",
+     "name": "Narinder Pura",
+     "type": "station"
+    },
+    {
+     "code": "BLZ",
+     "name": "Budhlada",
+     "type": "station"
+    },
+    {
+     "code": "DTW",
+     "name": "Datewas Halt",
+     "type": "station"
+    },
+    {
+     "code": "BRZ",
+     "name": "Bareta",
+     "type": "station"
+    },
+    {
+     "code": "KAGR",
+     "name": "Kahangarh Halt",
+     "type": "station"
+    },
+    {
+     "code": "JHL",
+     "name": "Jakhal Jn",
+     "type": "station"
+    },
+    {
+     "code": "HMQ",
+     "name": "Himmat Pura",
+     "type": "station"
+    },
+    {
+     "code": "TUN",
+     "name": "Tohana",
+     "type": "station"
+    },
+    {
+     "code": "KLWN",
+     "name": "Kalwan Halt",
+     "type": "station"
+    },
+    {
+     "code": "DTN",
+     "name": "Dhamtan Sahib",
+     "type": "station"
+    },
+    {
+     "code": "DHY",
+     "name": "Dharodi",
+     "type": "station"
+    },
+    {
+     "code": "NRW",
+     "name": "Narwana Jn",
+     "type": "station"
+    },
+    {
+     "code": "GSO",
+     "name": "Ghaso",
+     "type": "station"
+    },
+    {
+     "code": "UCA",
+     "name": "Uchana",
+     "type": "station"
+    },
+    {
+     "code": "GNBA",
+     "name": "Gaon Baroda Halt",
+     "type": "station"
+    },
+    {
+     "code": "BZO",
+     "name": "Barsola",
+     "type": "station"
+    },
+    {
+     "code": "JIND",
+     "name": "Jind Jn",
+     "type": "station"
+    },
+    {
+     "code": "BSPH",
+     "name": "Bishanpura Haryana",
+     "type": "station"
+    },
+    {
+     "code": "KIU",
+     "name": "Kinana",
+     "type": "station"
+    },
+    {
+     "code": "JJT",
+     "name": "Jai-Jai Wanti",
+     "type": "station"
+    },
+    {
+     "code": "JNA",
+     "name": "Julana",
+     "type": "station"
+    },
+    {
+     "code": "KZH",
+     "name": "Kila Zafargarh",
+     "type": "station"
+    },
+    {
+     "code": "LNMA",
+     "name": "Lakhan Majra",
+     "type": "station"
+    },
+    {
+     "code": "KHV",
+     "name": "Karainthi",
+     "type": "station"
+    },
+    {
+     "code": "SMF",
+     "name": "Samar Gopalpur",
+     "type": "station"
+    },
+    {
+     "code": "ROK",
+     "name": "Rohtak Jn",
+     "type": "station"
+    },
+    {
+     "code": "ABO",
+     "name": "Asthal Bohar",
+     "type": "station"
+    },
+    {
+     "code": "KRZ",
+     "name": "Kharawar",
+     "type": "station"
+    },
+    {
+     "code": "ISM",
+     "name": "Ismaila Haryana Halt",
+     "type": "station"
+    },
+    {
+     "code": "SPZ",
+     "name": "Sampla",
+     "type": "station"
+    },
+    {
+     "code": "ROHN",
+     "name": "Rohad Nagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "ASE",
+     "name": "Asaudah",
+     "type": "station"
+    },
+    {
+     "code": "BGZ",
+     "name": "Bahadurgarh",
+     "type": "station"
+    },
+    {
+     "code": "GHE",
+     "name": "Gheora",
+     "type": "station"
+    },
+    {
+     "code": "MQC",
+     "name": "Mundka Halt",
+     "type": "station"
+    },
+    {
+     "code": "NNO",
+     "name": "Nangloi",
+     "type": "station"
+    },
+    {
+     "code": "MGLP",
+     "name": "Mangolpuri Halt",
+     "type": "station"
+    },
+    {
+     "code": "SSB",
+     "name": "Shakurbasti",
+     "type": "station"
+    },
+    {
+     "code": "DBSI",
+     "name": "Daya Basti",
+     "type": "station"
+    },
+    {
+     "code": "VVKP",
+     "name": "Vivekanandpuri Halt",
+     "type": "station"
+    },
+    {
+     "code": "DKZ",
+     "name": "Delhi Kishanganj",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "name": "Ludhiana - Jakhal - Hisar (at Jakhal)",
+   "wtt_page": 309,
+   "stations": [
+    {
+     "code": "GRN",
+     "name": "Gurney",
+     "type": "station"
+    },
+    {
+     "code": "JHL",
+     "name": "Jakhal Jn",
+     "type": "station"
+    },
+    {
+     "code": "KUDN",
+     "name": "Kudni Halt",
+     "type": "station"
+    },
+    {
+     "code": "JPS",
+     "name": "Jamalpur Shekhan",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "name": "Ambala - Panipat - Delhi - New Delhi",
+   "wtt_page": 311,
+   "stations": [
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "SZM",
+     "name": "Subzi Mandi",
+     "type": "station"
+    },
+    {
+     "code": "DAZ",
+     "name": "Delhi Azadpur",
+     "type": "station"
+    },
+    {
+     "code": "ANDI",
+     "name": "Adarsh Nagar Delhi",
+     "type": "station"
+    },
+    {
+     "code": "BHD",
+     "name": "Badli",
+     "type": "station"
+    },
+    {
+     "code": "KHKN",
+     "name": "Khera Kalan Halt",
+     "type": "station"
+    },
+    {
+     "code": "HUK",
+     "name": "Holambi Kalan",
+     "type": "station"
+    },
+    {
+     "code": "NUR",
+     "name": "Narela",
+     "type": "station"
+    },
+    {
+     "code": "RDDE",
+     "name": "Rathdhana",
+     "type": "station"
+    },
+    {
+     "code": "HNN",
+     "name": "Harsana Kalan",
+     "type": "station"
+    },
+    {
+     "code": "SNP",
+     "name": "Sonipat",
+     "type": "station"
+    },
+    {
+     "code": "SLKN",
+     "name": "Sandal Kalan",
+     "type": "station"
+    },
+    {
+     "code": "RUG",
+     "name": "Rajlu Garhi Halt",
+     "type": "station"
+    },
+    {
+     "code": "GNU",
+     "name": "Ganaur",
+     "type": "station"
+    },
+    {
+     "code": "BDMJ",
+     "name": "Bhodwal Majri",
+     "type": "station"
+    },
+    {
+     "code": "SMK",
+     "name": "Samalkha",
+     "type": "station"
+    },
+    {
+     "code": "DWNA",
+     "name": "Diwana",
+     "type": "station"
+    },
+    {
+     "code": "PNP",
+     "name": "Panipat",
+     "type": "station"
+    },
+    {
+     "code": "BBDE",
+     "name": "Babarpur",
+     "type": "station"
+    },
+    {
+     "code": "KFU",
+     "name": "Kohand",
+     "type": "station"
+    },
+    {
+     "code": "GRA",
+     "name": "Gharaunda",
+     "type": "station"
+    },
+    {
+     "code": "BZJT",
+     "name": "Bazida Jattan",
+     "type": "station"
+    },
+    {
+     "code": "KUN",
+     "name": "Karnal",
+     "type": "station"
+    },
+    {
+     "code": "BZK",
+     "name": "Bhaini Khurd",
+     "type": "station"
+    },
+    {
+     "code": "TRR",
+     "name": "Taraori",
+     "type": "station"
+    },
+    {
+     "code": "NLKR",
+     "name": "Nilokheri",
+     "type": "station"
+    },
+    {
+     "code": "AMIN",
+     "name": "Amin",
+     "type": "station"
+    },
+    {
+     "code": "KKDE",
+     "name": "Kurukshetra Jn",
+     "type": "station"
+    },
+    {
+     "code": "DHKR",
+     "name": "Dhoda Kheri",
+     "type": "station"
+    },
+    {
+     "code": "DPP",
+     "name": "Dhirpur",
+     "type": "station"
+    },
+    {
+     "code": "DHMZ",
+     "name": "Dhola Majra",
+     "type": "station"
+    },
+    {
+     "code": "SHDM",
+     "name": "Shahbad Markand",
+     "type": "station"
+    },
+    {
+     "code": "MOY",
+     "name": "Mohri",
+     "type": "station"
+    },
+    {
+     "code": "BHUT",
+     "name": "Block Hut T",
+     "type": "cabin"
+    },
+    {
+     "code": "UMB",
+     "name": "Ambala Cantt Jn",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "name": "Saharanpur - Meerut - Ghaziabad - Delhi - New Delhi",
+   "wtt_page": 374,
+   "stations": [
+    {
+     "code": "SRE",
+     "name": "Saharanpur Jn",
+     "type": "station"
+    },
+    {
+     "code": "HNC",
+     "name": "Hindon Cabin",
+     "type": "cabin"
+    },
+    {
+     "code": "TPZ",
+     "name": "Tapri Jn",
+     "type": "station"
+    },
+    {
+     "code": "NGL",
+     "name": "Nagal",
+     "type": "station"
+    },
+    {
+     "code": "THJ",
+     "name": "Talheri Buzurg",
+     "type": "station"
+    },
+    {
+     "code": "DBD",
+     "name": "Deoband",
+     "type": "station"
+    },
+    {
+     "code": "RNA",
+     "name": "Rohana Kalan",
+     "type": "station"
+    },
+    {
+     "code": "BMHR",
+     "name": "Baman Heri",
+     "type": "station"
+    },
+    {
+     "code": "MOZ",
+     "name": "Muzaffar Nagar",
+     "type": "station"
+    },
+    {
+     "code": "JDW",
+     "name": "Jarauda Nara",
+     "type": "station"
+    },
+    {
+     "code": "MSP",
+     "name": "Mansurpur",
+     "type": "station"
+    },
+    {
+     "code": "KAT",
+     "name": "Khatauli",
+     "type": "station"
+    },
+    {
+     "code": "SKF",
+     "name": "Sakuti Tanda",
+     "type": "station"
+    },
+    {
+     "code": "DRLA",
+     "name": "Daurala",
+     "type": "station"
+    },
+    {
+     "code": "PQY",
+     "name": "Pabli Khas",
+     "type": "station"
+    },
+    {
+     "code": "MUT",
+     "name": "Meerut Cantt",
+     "type": "station"
+    },
+    {
+     "code": "MTC",
+     "name": "Meerut City Jn",
+     "type": "station"
+    },
+    {
+     "code": "PRTP",
+     "name": "Partapur",
+     "type": "station"
+    },
+    {
+     "code": "MUZ",
+     "name": "Mohiuddinpur",
+     "type": "station"
+    },
+    {
+     "code": "MDNR",
+     "name": "Modinagar",
+     "type": "station"
+    },
+    {
+     "code": "MUD",
+     "name": "Muradnagar",
+     "type": "station"
+    },
+    {
+     "code": "DXH",
+     "name": "Duhai Halt",
+     "type": "station"
+    },
+    {
+     "code": "GUH",
+     "name": "Guldhar",
+     "type": "station"
+    },
+    {
+     "code": "GZN",
+     "name": "Naya Ghaziabad",
+     "type": "station"
+    },
+    {
+     "code": "IBS",
+     "name": "IBS",
+     "type": "cabin"
+    },
+    {
+     "code": "GZB",
+     "name": "Ghaziabad Jn",
+     "type": "station"
+    },
+    {
+     "code": "SBB",
+     "name": "Sahibabad Jn",
+     "type": "station"
+    },
+    {
+     "code": "PNLA",
+     "name": "A-Panel",
+     "type": "cabin"
+    },
+    {
+     "code": "VVB",
+     "name": "Vivek Vihar",
+     "type": "station"
+    },
+    {
+     "code": "DSA",
+     "name": "Delhi Shahdara",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    },
+    {
+     "code": "DSB",
+     "name": "Delhi Sadar Bazar",
+     "type": "station"
+    },
+    {
+     "code": "PNLB",
+     "name": "B-Panel",
+     "type": "cabin"
+    },
+    {
+     "code": "CNJ",
+     "name": "Chander Nagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "ANVR",
+     "name": "Anand Vihar Halt",
+     "type": "station"
+    },
+    {
+     "code": "MWC",
+     "name": "Mandawli Chander Vihar Halt",
+     "type": "station"
+    },
+    {
+     "code": "TKJ",
+     "name": "Tilak Bridge",
+     "type": "station"
+    },
+    {
+     "code": "CSB",
+     "name": "Shivaji Bridge",
+     "type": "station"
+    },
+    {
+     "code": "NDLS",
+     "name": "New Delhi",
+     "type": "station"
+    },
+    {
+     "code": "HNZM",
+     "name": "Hazrat Nizamuddin",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "name": "Saharanpur - Shamli - Delhi",
+   "wtt_page": 395,
+   "stations": [
+    {
+     "code": "SRE",
+     "name": "Saharanpur Jn",
+     "type": "station"
+    },
+    {
+     "code": "TPZ",
+     "name": "Tapri Jn",
+     "type": "station"
+    },
+    {
+     "code": "MNZ",
+     "name": "Manani",
+     "type": "station"
+    },
+    {
+     "code": "JDHH",
+     "name": "Jandhera Halt",
+     "type": "station"
+    },
+    {
+     "code": "BNQL",
+     "name": "Bhankla Halt",
+     "type": "station"
+    },
+    {
+     "code": "RPMN",
+     "name": "Rampur Maniharan",
+     "type": "station"
+    },
+    {
+     "code": "SNAP",
+     "name": "Sona Arjunpur Halt",
+     "type": "station"
+    },
+    {
+     "code": "NNX",
+     "name": "Nanauta",
+     "type": "station"
+    },
+    {
+     "code": "THBN",
+     "name": "Thana Bhawan",
+     "type": "station"
+    },
+    {
+     "code": "TBTN",
+     "name": "Thana Bhawan Town Halt",
+     "type": "station"
+    },
+    {
+     "code": "HPP",
+     "name": "Harhar Fatehpur Halt",
+     "type": "station"
+    },
+    {
+     "code": "UPRD",
+     "name": "Usmanpur Dehat Halt",
+     "type": "station"
+    },
+    {
+     "code": "HID",
+     "name": "Hind",
+     "type": "station"
+    },
+    {
+     "code": "SLWR",
+     "name": "Silawar Halt",
+     "type": "station"
+    },
+    {
+     "code": "SMQL",
+     "name": "Shamli",
+     "type": "station"
+    },
+    {
+     "code": "GEBN",
+     "name": "Gujran Balwan Halt",
+     "type": "station"
+    },
+    {
+     "code": "KZI",
+     "name": "Khandrawali Halt",
+     "type": "station"
+    },
+    {
+     "code": "KQL",
+     "name": "Kandhla",
+     "type": "station"
+    },
+    {
+     "code": "AILM",
+     "name": "Ailam Halt",
+     "type": "station"
+    },
+    {
+     "code": "ASAR",
+     "name": "Asara Halt",
+     "type": "station"
+    },
+    {
+     "code": "BDHP",
+     "name": "Budhpur Halt",
+     "type": "station"
+    },
+    {
+     "code": "KPKI",
+     "name": "Qasimpur Kheri",
+     "type": "station"
+    },
+    {
+     "code": "BAOL",
+     "name": "Boali Halt",
+     "type": "station"
+    },
+    {
+     "code": "BTU",
+     "name": "Baraut",
+     "type": "station"
+    },
+    {
+     "code": "BADK",
+     "name": "Barka Halt",
+     "type": "station"
+    },
+    {
+     "code": "AIH",
+     "name": "Alawalpur Idrispur Halt",
+     "type": "station"
+    },
+    {
+     "code": "SUJR",
+     "name": "Sujra Halt",
+     "type": "station"
+    },
+    {
+     "code": "BPM",
+     "name": "Baghpat Road",
+     "type": "station"
+    },
+    {
+     "code": "AHQ",
+     "name": "Ahera Halt",
+     "type": "station"
+    },
+    {
+     "code": "SFA",
+     "name": "Sunhera Halt",
+     "type": "station"
+    },
+    {
+     "code": "KEX",
+     "name": "Khekra",
+     "type": "station"
+    },
+    {
+     "code": "FAP",
+     "name": "Fakharpur Halt",
+     "type": "station"
+    },
+    {
+     "code": "GTRA",
+     "name": "Gotra Halt",
+     "type": "station"
+    },
+    {
+     "code": "NTG",
+     "name": "Nusratabad Kharkari Halt",
+     "type": "station"
+    },
+    {
+     "code": "NO",
+     "name": "Noli",
+     "type": "station"
+    },
+    {
+     "code": "BHHZ",
+     "name": "Behta Hazipur Halt",
+     "type": "station"
+    },
+    {
+     "code": "GPSL",
+     "name": "Gokulpur Saboli Halt",
+     "type": "station"
+    },
+    {
+     "code": "DSBC",
+     "name": "Block Cabin",
+     "type": "cabin"
+    },
+    {
+     "code": "DSA",
+     "name": "Delhi Shahdara",
+     "type": "station"
+    },
+    {
+     "code": "DLI",
+     "name": "Delhi Jn",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "name": "Kurukshetra - Narwana",
+   "wtt_page": 408,
+   "stations": [
+    {
+     "code": "KKDE",
+     "name": "Kurukshetra Jn",
+     "type": "station"
+    },
+    {
+     "code": "TNDE",
+     "name": "Thanesar City Halt",
+     "type": "station"
+    },
+    {
+     "code": "PDS",
+     "name": "Pindarsi Halt",
+     "type": "station"
+    },
+    {
+     "code": "PBJM",
+     "name": "Pabnawa Jasmohinder Halt",
+     "type": "station"
+    },
+    {
+     "code": "PHWR",
+     "name": "Pehowa Road",
+     "type": "station"
+    },
+    {
+     "code": "TIQ",
+     "name": "Tik Halt",
+     "type": "station"
+    },
+    {
+     "code": "GXG",
+     "name": "Geong Halt",
+     "type": "station"
+    },
+    {
+     "code": "NKLE",
+     "name": "New Kaithal Halt",
+     "type": "station"
+    },
+    {
+     "code": "KLE",
+     "name": "Kaithal",
+     "type": "station"
+    },
+    {
+     "code": "QTP",
+     "name": "Qutabpur Halt",
+     "type": "station"
+    },
+    {
+     "code": "SJM",
+     "name": "Sajuma Halt",
+     "type": "station"
+    },
+    {
+     "code": "KIY",
+     "name": "Kalayat",
+     "type": "station"
+    },
+    {
+     "code": "GRZ",
+     "name": "Gurthari Halt",
+     "type": "station"
+    },
+    {
+     "code": "NRW",
+     "name": "Narwana Jn",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 13,
+   "name": "Panipat - Rohtak",
+   "wtt_page": 411,
+   "stations": [
+    {
+     "code": "PNP",
+     "name": "Panipat",
+     "type": "station"
+    },
+    {
+     "code": "BNJL",
+     "name": "Binjhol Halt",
+     "type": "station"
+    },
+    {
+     "code": "NLH",
+     "name": "Naultha",
+     "type": "station"
+    },
+    {
+     "code": "IRA",
+     "name": "Israna Halt",
+     "type": "station"
+    },
+    {
+     "code": "DRHN",
+     "name": "Dhurana Halt",
+     "type": "station"
+    },
+    {
+     "code": "MDLA",
+     "name": "Mudlana",
+     "type": "station"
+    },
+    {
+     "code": "GHNA",
+     "name": "Gohana Jn",
+     "type": "station"
+    },
+    {
+     "code": "BASN",
+     "name": "Bhaiswan Halt",
+     "type": "station"
+    },
+    {
+     "code": "RKX",
+     "name": "Rukhi Halt",
+     "type": "station"
+    },
+    {
+     "code": "JSS",
+     "name": "Jasia Halt",
+     "type": "station"
+    },
+    {
+     "code": "MKL",
+     "name": "Makrauli Halt",
+     "type": "station"
+    },
+    {
+     "code": "ROK",
+     "name": "Rohtak Jn",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "name": "Jind - Panipat",
+   "wtt_page": 414,
+   "stations": [
+    {
+     "code": "JIND",
+     "name": "Jind Jn",
+     "type": "station"
+    },
+    {
+     "code": "JCY",
+     "name": "Jind City",
+     "type": "station"
+    },
+    {
+     "code": "PPDE",
+     "name": "Pandu Pindara Jn",
+     "type": "station"
+    },
+    {
+     "code": "SFBK",
+     "name": "Sunderpur Barahkalan Halt",
+     "type": "station"
+    },
+    {
+     "code": "SWDE",
+     "name": "Sewaha Halt",
+     "type": "station"
+    },
+    {
+     "code": "PKDE",
+     "name": "Pilu Khera",
+     "type": "station"
+    },
+    {
+     "code": "BKDE",
+     "name": "Budha Khera Halt",
+     "type": "station"
+    },
+    {
+     "code": "SXE",
+     "name": "Sila Kheri Halt",
+     "type": "station"
+    },
+    {
+     "code": "SFDE",
+     "name": "Safidon",
+     "type": "station"
+    },
+    {
+     "code": "KSDE",
+     "name": "Karsindhu Halt",
+     "type": "station"
+    },
+    {
+     "code": "NARA",
+     "name": "Nara Halt",
+     "type": "station"
+    },
+    {
+     "code": "MLDE",
+     "name": "Madlauda",
+     "type": "station"
+    },
+    {
+     "code": "ASDE",
+     "name": "Asan",
+     "type": "station"
+    },
+    {
+     "code": "KURN",
+     "name": "Khukrana",
+     "type": "station"
+    },
+    {
+     "code": "PNP",
+     "name": "Panipat",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "name": "Bhiwani - Rohtak",
+   "wtt_page": 416,
+   "stations": [
+    {
+     "code": "BNW",
+     "name": "Bhiwani Jn",
+     "type": "station"
+    },
+    {
+     "code": "BNWBP",
+     "name": "Bhiwani By-Pass Jn Cabin",
+     "type": "cabin"
+    },
+    {
+     "code": "BNWC",
+     "name": "Bhiwani City",
+     "type": "station"
+    },
+    {
+     "code": "BMLL",
+     "name": "Bamla",
+     "type": "station"
+    },
+    {
+     "code": "KHRK",
+     "name": "Kharak Halt",
+     "type": "station"
+    },
+    {
+     "code": "KLNK",
+     "name": "Kalanaur Kalan",
+     "type": "station"
+    },
+    {
+     "code": "LHLL",
+     "name": "Lahli",
+     "type": "station"
+    },
+    {
+     "code": "DBHL",
+     "name": "Dobh Bahali",
+     "type": "station"
+    },
+    {
+     "code": "ROK",
+     "name": "Rohtak Jn",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "name": "Jind - Pandu Pindara - Gohana - Sonipat",
+   "wtt_page": 420,
+   "stations": [
+    {
+     "code": "JIND",
+     "name": "Jind Jn",
+     "type": "station"
+    },
+    {
+     "code": "JCY",
+     "name": "Jind City",
+     "type": "station"
+    },
+    {
+     "code": "PPDE",
+     "name": "Pandu Pindara Jn",
+     "type": "station"
+    },
+    {
+     "code": "LTKR",
+     "name": "Lalit Khera Halt",
+     "type": "station"
+    },
+    {
+     "code": "BHMW",
+     "name": "Bhambhewa",
+     "type": "station"
+    },
+    {
+     "code": "ISRI",
+     "name": "Ishapur Kheri",
+     "type": "station"
+    },
+    {
+     "code": "BUTN",
+     "name": "Butana Halt",
+     "type": "station"
+    },
+    {
+     "code": "KHDR",
+     "name": "Khandrai Halt",
+     "type": "station"
+    },
+    {
+     "code": "GHNA",
+     "name": "Gohana Jn",
+     "type": "station"
+    },
+    {
+     "code": "RBHR",
+     "name": "Rabrah Halt",
+     "type": "station"
+    },
+    {
+     "code": "LATH",
+     "name": "Lath Halt",
+     "type": "station"
+    },
+    {
+     "code": "MOHR",
+     "name": "Mohana Haryana",
+     "type": "station"
+    },
+    {
+     "code": "BRNI",
+     "name": "Barwasni Halt",
+     "type": "station"
+    },
+    {
+     "code": "SNP",
+     "name": "Sonipat",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "name": "Rohtak - Meham - Hansi",
+   "wtt_page": 421,
+   "stations": [
+    {
+     "code": "ROK",
+     "name": "Rohtak Jn",
+     "type": "station"
+    },
+    {
+     "code": "DBHL",
+     "name": "Dobh Bahali",
+     "type": "station"
+    },
+    {
+     "code": "SRBH",
+     "name": "Shahid Ramphal Balhara Halt",
+     "type": "station"
+    },
+    {
+     "code": "MKMN",
+     "name": "Mokhra Madina",
+     "type": "station"
+    },
+    {
+     "code": "KRKH",
+     "name": "Kharkara Halt",
+     "type": "station"
+    },
+    {
+     "code": "BABH",
+     "name": "Bahalba Halt",
+     "type": "station"
+    },
+    {
+     "code": "MAHM",
+     "name": "Meham",
+     "type": "station"
+    },
+    {
+     "code": "MLKN",
+     "name": "Mundhal Kalan",
+     "type": "station"
+    },
+    {
+     "code": "SRHT",
+     "name": "Sorkhi Halt",
+     "type": "station"
+    },
+    {
+     "code": "GRHI",
+     "name": "Garhi",
+     "type": "station"
+    },
+    {
+     "code": "HNS",
+     "name": "Hansi",
+     "type": "station"
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "name": "Ghaziabad - Hapur - Bulandshahr (Moradabad Division)",
+   "wtt_page": 423,
+   "stations": [
+    {
+     "code": "GZB",
+     "name": "Ghaziabad Jn",
+     "type": "station"
+    },
+    {
+     "code": "MFH",
+     "name": "Mahrauli",
+     "type": "station"
+    },
+    {
+     "code": "AKNR",
+     "name": "Adhyatmic Nagar Halt",
+     "type": "station"
+    },
+    {
+     "code": "DS",
+     "name": "Dasna",
+     "type": "station"
+    },
+    {
+     "code": "LAKN",
+     "name": "Lakhan",
+     "type": "station"
+    },
+    {
+     "code": "PKW",
+     "name": "Pilkhua",
+     "type": "station"
+    },
+    {
+     "code": "KSMB",
+     "name": "Kastla Kasmabad Halt",
+     "type": "station"
+    },
+    {
+     "code": "HPU",
+     "name": "Hapur Jn",
+     "type": "station"
+    },
+    {
+     "code": "HZR",
+     "name": "Hazif Pur",
+     "type": "station"
+    },
+    {
+     "code": "GLH",
+     "name": "Gulaothi",
+     "type": "station"
+    },
+    {
+     "code": "CHWT",
+     "name": "Chhaprawat Halt",
+     "type": "station"
+    },
+    {
+     "code": "BARL",
+     "name": "Baral",
+     "type": "station"
+    },
+    {
+     "code": "BSC",
+     "name": "Bulandshahr",
+     "type": "station"
+    }
+   ]
+  }
+ ]
+}
