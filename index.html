@@ -82,11 +82,13 @@ function draw(){
  else{bad=!!error;msg='NTES time '+hm(data.ntes_time)+' · '+data.trains.length+' trains in the next 2 hours'+(error?' · last refresh failed: '+error:'')}
  $('status').textContent=msg;$('status').className=bad?'bad':'';
  const list=(data?data.trains:[]).map(t=>{
-  const a=t.arrival,d=t.departure,x=a.kind==='time'?a:d.kind==='time'?d:null;
+  const a=t.arrival,d=t.departure,off=a.kind==='cancelled'||d.kind==='cancelled';
+  const x=off?null:a.kind==='time'?a:d.kind==='time'?d:null;
   const mins=x?Math.ceil((new Date(x.expected)-now)/60000):null;
   const key=x?[data.station,t.train,x.scheduled].join('|'):'';
   let state,due=false;
-  if(a.kind==='check'||d.kind==='check')state='Check NTES: '+(a.raw||d.raw||[]).join(' ');
+  if(off)state='Cancelled';
+  else if(a.kind==='check'||d.kind==='check')state='Check NTES: '+(a.raw||d.raw||[]).join(' ');
   else if(a.kind==='source')state=d.final?'Departed':'Starts here';
   else if(a.final)state='Arrived';
   else if(mins>0){state='Due in '+mins+' min';due=mins<=lead}

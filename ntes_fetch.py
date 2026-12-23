@@ -46,6 +46,8 @@ def parse_time(lines, now):
     """['16:59*', '3 Mins.', '16:56'] -> expected 16:59, scheduled 16:56, late 3."""
     if lines and lines[0] in ("Source", "Destination"):
         return {"kind": lines[0].lower()}
+    if lines and lines[0].rstrip("*") == "Cancelled":
+        return {"kind": "cancelled"}
     if len(lines) == 3 and re.fullmatch(r"\d\d:\d\d\*?", lines[0]) and re.fullmatch(r"\d\d:\d\d", lines[2]):
         exp = near(lines[0].rstrip("*"), now)
         sched = min((near(lines[2], exp) + timedelta(days=d) for d in (0, -1)), key=lambda s: abs(exp - s))
@@ -80,7 +82,8 @@ def parse(data, code, ntes_time):
             raise PageProblem(f"train number not recognised: {r['train'][:2]}")
         route = next((x for x in r["train"] if re.match(r"\([A-Z]+-[A-Z]+\)", x)), "")
         rm = re.match(r"\(([A-Z]+)-([A-Z]+)\)\s*(.*)", route)
-        pf = r["pf"][0] if r["pf"] and r["pf"][0] != "Coach Position" else ""
+        # The platform cell can hold text such as "Train Cancelled"; keep only a platform number.
+        pf = r["pf"][0] if r["pf"] and re.fullmatch(r"\d{1,2}[A-Z]?\*?", r["pf"][0]) else ""
         out.append({"train": m[1], "name": m[2].strip(), "from": rm[1] if rm else None, "to": rm[2] if rm else None,
                     "type": rm[3] if rm else None, "start_date": r["start"],
                     "arrival": parse_time(r["arr"], ntes_time), "departure": parse_time(r["dep"], ntes_time),
@@ -124,7 +127,9 @@ def show(result):
     now = datetime.fromisoformat(result["ntes_time"])
     for t in result["trains"]:
         a = t["arrival"]
-        if a["kind"] == "time":
+        if "cancelled" in (a["kind"], t["departure"]["kind"]):
+            text = "CANCELLED"
+        elif a["kind"] == "time":
             mins = int((datetime.fromisoformat(a["expected"]) - now).total_seconds() // 60)
             state = "ARRIVED" if a["final"] else f"due in {mins} min" if mins >= 0 else f"DUE NOW ({-mins} min past expected, arrival not reported)"
             text = f"arr {a['expected'][11:]} (sch {a['scheduled'][11:]}, late {a['late_min']})  {state}"
