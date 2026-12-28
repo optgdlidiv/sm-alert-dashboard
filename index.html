@@ -121,7 +121,7 @@ function draw(){
  $('rows').innerHTML=list.map(e=>'<tr class="'+(e.due?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*'):'-')+(e.x&&e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':'')+'</td><td>'+(e.x?hm(e.x.scheduled):'-')+'</td><td>'+esc(e.t.platform||'-')+'</td><td>'+esc(e.state)+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>').join('');
 }
 $('alerts').onclick=e=>{const b=e.target.closest('button');if(!b)return;acks[b.dataset.k]=new Date().toTimeString().slice(0,5);set('acks',acks);draw()};
-const change=()=>{set('sec',$('sec').value);set('stn',code());pick();draw()};
+const change=()=>{set('area',$('sec').value);set('stn',code());pick();draw()};
 $('sec').onchange=()=>{fillStations();change()};
 $('stn').onchange=change;
 $('lead').onchange=draw;
@@ -129,7 +129,7 @@ $('snd').onclick=()=>{audio=audio||new AudioContext();audio.resume();lastBeep=0;
 fetch('sections.json').then(r=>r.json()).then(j=>{
  SEC=j.sections;alias=j.aliases;
  $('sec').innerHTML=SEC.map(s=>'<option value="'+s.no+'">'+esc(s.no+'. '+s.name)+'</option>').join('');
- $('sec').value=get('sec','12');if(!$('sec').value)$('sec').selectedIndex=0;
+ $('sec').value=get('area','2');if(!$('sec').value)$('sec').selectedIndex=0;
  fillStations();const last=get('stn','KKDE');if([...$('stn').options].some(o=>o.value===last))$('stn').value=last;
  poll();setInterval(poll,90000);setInterval(draw,1000);
 });

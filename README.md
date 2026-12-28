@@ -26,7 +26,7 @@ Repository Settings > Pages > Deploy from a branch > `main`, folder `/ (root)` >
 
 - `publish.py`: reads NTES and pushes the data. Daily logs in `logs/`.
 - `ntes_fetch.py`: reads one NTES Live Station page. A failed read is never shown as "no trains".
-- `index.html`: the SM screen. `sections.json`: WTT 98 sections and stations in line order.
+- `index.html`: the SM screen. `sections.json`: the seven sections and their stations in line order.
 - `stations.txt`: stations to read. `check_codes.py`: lists section codes NTES does not know.
 
 ## Timing
