@@ -1,0 +1,4 @@
+# Stations the office PC reads, one code per line. Push a change here; the PC picks it up after git pull.
+# Each station takes about half a minute, so keep this to the stations actually in use.
+KKDE
+GZB

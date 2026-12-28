@@ -5,3 +5,5 @@ live/
 ntes_disclaimer.txt
 *_problem.html
 logs/
+.publish/
+.publish.lock

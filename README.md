@@ -3,27 +3,34 @@
 Alerts the Station Master when a train is about to reach their station and will stop there.
 Advisory only: it does not replace block working, signals or control instructions.
 
-## Run on the office PC (PowerShell, in this folder)
+Screen: https://optgdlidiv.github.io/sm-alert-dashboard/
 
-    python -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install playwright
-    .\.venv\Scripts\python.exe sm_dashboard.py
+## How it works
 
-Then open http://localhost:8765. Uses the installed Microsoft Edge (`--channel chrome` for Chrome).
+1. The office PC reads NTES Live Station for the codes in `stations.txt`.
+2. It pushes `live.json` to the `data` branch (one commit, overwritten each time).
+3. The GitHub Pages screen reads that file and alerts.
 
-Or double-click `start_dashboard.bat`: it updates, starts and opens the dashboard.
+## Office PC (PowerShell, in this folder)
 
-Keep the dashboard tab visible and click "Turn sound on" after opening it. Run `check_codes.py` once
-to list any station codes NTES does not know. Daily logs are in `logs/`.
+    git pull
+    .\.venv\Scripts\python.exe publish.py
+
+Or double-click `start_publisher.bat`. The first push opens a GitHub sign-in window. Keep the window open.
+
+## One-time: turn on the page
+
+Repository Settings > Pages > Deploy from a branch > `main`, folder `/ (root)` > Save.
 
 ## Files
 
-- `sm_dashboard.py`: local server; reads NTES for stations open in a browser, at most every 3 minutes each.
+- `publish.py`: reads NTES and pushes the data. Daily logs in `logs/`.
 - `ntes_fetch.py`: reads one NTES Live Station page. A failed read is never shown as "no trains".
-- `index.html`: the SM screen.
-- `sections.json`: WTT 98 sections and stations in line order.
+- `index.html`: the SM screen. `sections.json`: WTT 98 sections and stations in line order.
+- `stations.txt`: stations to read. `check_codes.py`: lists section codes NTES does not know.
 
-## Status
+## Timing
 
-Live reading has worked on the office PC (Kurukshetra and Ghaziabad). Only the PC running it can open it.
-Whether NTES permits automated reading is not yet confirmed.
+A station is read about every 3 minutes (longer with many stations) and the screen checks every 90 seconds,
+so a change in NTES normally shows within about 6 minutes, or about 10 if GitHub limits the screen's requests.
+The screen warns when data is 12 minutes old.

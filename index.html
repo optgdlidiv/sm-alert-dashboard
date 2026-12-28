@@ -43,7 +43,7 @@ footer{font-size:13px;color:var(--mut);margin-top:14px}
 <div id="status">Loading…</div>
 <div id="alerts" aria-live="assertive"></div>
 <div class="scroll"><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div>
-<footer>Advisory only. Times are from NTES and may change; * means not yet confirmed. This does not replace block working, signals or control instructions. Acknowledgements are saved in this browser only.</footer>
+<footer>Advisory only. Times are from NTES and may change; * means not yet confirmed. This does not replace block working, signals or control instructions. Data reaches this screen a few minutes after NTES. Acknowledgements are saved in this browser only.</footer>
 </main>
 <script>
 'use strict';
@@ -51,7 +51,14 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const STALE=10;
+const STALE=12;
+// The office PC overwrites live.json on the "data" branch. The API is fresh to about a minute but allows
+// 60 requests an hour from one network, so the raw file (up to 5 minutes older) is the fallback.
+const REPO='optgdlidiv/sm-alert-dashboard';
+const SOURCES=[['https://api.github.com/repos/'+REPO+'/contents/live.json?ref=data',{Accept:'application/vnd.github.raw+json'}],
+ ['https://raw.githubusercontent.com/'+REPO+'/data/live.json',{}]];
+const ist=s=>new Date(s+'+05:30');
+let published=null;
 let SEC=[],alias={},data=null,error=null,serverDown=false,acks=get('acks',{}),audio=null,lastBeep=0,lastHtml='';
 const hm=s=>s.slice(11,16);
 const code=()=>$('stn').value;
@@ -60,12 +67,22 @@ function fillStations(){
  const s=SEC.find(x=>String(x.no)===$('sec').value);
  $('stn').innerHTML=s.stations.filter(x=>x.type==='station').map(x=>{const c=alias[x.code]||x.code;return '<option value="'+esc(c)+'">'+esc(c+' - '+x.name)+'</option>'}).join('');
 }
+async function fetchLive(){
+ for(const [url,headers] of SOURCES){
+  try{const r=await fetch(url,{headers,cache:'no-cache'});if(!r.ok)continue;const j=await r.json();if(j&&j.stations)return j}catch(e){}
+ }
+ return null;
+}
+function pick(){
+ const e=published&&published.stations[code()];
+ data=e?e.data:null;error=e?e.error:null;
+}
 async function poll(){
- const c=code();
- try{const r=await fetch('/live?st='+encodeURIComponent(c),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
-  if(c!==code())return;data=j.data;error=j.error;serverDown=false}
- catch(e){serverDown=true}
- draw();
+ const j=await fetchLive();
+ serverDown=!j;
+ // Never replace newer data with an older cached copy.
+ if(j&&(!published||new Date(j.published_at)>=new Date(published.published_at)))published=j;
+ pick();draw();
 }
 function beep(){
  if(!audio||Date.now()-lastBeep<15000)return;lastBeep=Date.now();
@@ -74,9 +91,10 @@ function beep(){
 function draw(){
  const now=new Date(),lead=+$('lead').value;
  $('clock').textContent=now.toTimeString().slice(0,8);
- const age=data?Math.floor((now-new Date(data.ntes_time))/60000):null;
+ const age=data?Math.floor((now-ist(data.ntes_time))/60000):null;
  let msg,bad=true;
- if(serverDown)msg='No connection to the dashboard program on this PC. Do not rely on this screen.';
+ if(serverDown)msg='Cannot get train data from GitHub. Do not rely on this screen.';
+ else if(published&&!published.stations[code()])msg=code()+' is not being read by the office PC. This does not mean there are no trains.';
  else if(!data)msg=error?'NOT READ: '+error+'. This does not mean there are no trains.':'Reading NTES for '+code()+'… This does not mean there are no trains.',bad=!!error;
  else if(age>=STALE)msg='OLD DATA: NTES time '+hm(data.ntes_time)+', '+age+' minutes old. '+(error||'');
  else{bad=!!error;msg='NTES time '+hm(data.ntes_time)+' · '+data.trains.length+' trains in the next 2 hours'+(error?' · last refresh failed: '+error:'')}
@@ -84,7 +102,7 @@ function draw(){
  const list=(data?data.trains:[]).map(t=>{
   const a=t.arrival,d=t.departure,off=a.kind==='cancelled'||d.kind==='cancelled';
   const x=off?null:a.kind==='time'?a:d.kind==='time'?d:null;
-  const mins=x?Math.ceil((new Date(x.expected)-now)/60000):null;
+  const mins=x?Math.ceil((ist(x.expected)-now)/60000):null;
   const key=x?[data.station,t.train,x.scheduled].join('|'):'';
   let state,due=false;
   if(off)state='Cancelled';
@@ -103,7 +121,7 @@ function draw(){
  $('rows').innerHTML=list.map(e=>'<tr class="'+(e.due?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*'):'-')+(e.x&&e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':'')+'</td><td>'+(e.x?hm(e.x.scheduled):'-')+'</td><td>'+esc(e.t.platform||'-')+'</td><td>'+esc(e.state)+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>').join('');
 }
 $('alerts').onclick=e=>{const b=e.target.closest('button');if(!b)return;acks[b.dataset.k]=new Date().toTimeString().slice(0,5);set('acks',acks);draw()};
-const change=()=>{set('sec',$('sec').value);set('stn',code());data=error=null;draw();poll()};
+const change=()=>{set('sec',$('sec').value);set('stn',code());pick();draw()};
 $('sec').onchange=()=>{fillStations();change()};
 $('stn').onchange=change;
 $('lead').onchange=draw;
@@ -113,7 +131,7 @@ fetch('sections.json').then(r=>r.json()).then(j=>{
  $('sec').innerHTML=SEC.map(s=>'<option value="'+s.no+'">'+esc(s.no+'. '+s.name)+'</option>').join('');
  $('sec').value=get('sec','12');if(!$('sec').value)$('sec').selectedIndex=0;
  fillStations();const last=get('stn','KKDE');if([...$('stn').options].some(o=>o.value===last))$('stn').value=last;
- poll();setInterval(poll,15000);setInterval(draw,1000);
+ poll();setInterval(poll,90000);setInterval(draw,1000);
 });
 </script>
 </body>
