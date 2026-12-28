@@ -1,7 +1,40 @@
 # Stations the office PC reads, one code per line. Push a change here; the PC picks it up after git pull.
 # Each station takes about half a minute, so keep this to the stations actually in use.
-# DUK section
+# DUK
 SNP
 PNP
 KUN
 KKDE
+# GZB - MTC - TPZ
+GZB
+MTC
+DBD
+TPZ
+# DSA - SMQL (TPZ is above)
+DSA
+SMQL
+# SPR
+SSB
+NNO
+BGZ
+SPZ
+ROK
+JIND
+NRW
+JHL
+# NZM - PWL
+TKD
+FDB
+BVH
+OKA
+# DEE - RE
+DEE
+GHH
+PTRD
+GGN
+# Delhi Area
+NZM
+NDLS
+DLI
+DEC
+ANVT
