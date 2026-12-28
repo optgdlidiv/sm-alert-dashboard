@@ -87,7 +87,7 @@ const SOURCES=[['https://api.github.com/repos/'+REPO+'/contents/live.json?ref=da
  ['https://raw.githubusercontent.com/'+REPO+'/data/live.json',{}]];
 const ist=s=>new Date(s+'+05:30');
 let published=null;
-let SEC=[],alias={},data=null,error=null,serverDown=false,acks=get('acks',{}),audio=null,lastBeep=0,lastHtml='';
+let SEC=[],alias={},data=null,error=null,serverDown=false,acks=get('acks',{}),audio=null,soundOn=false,lastBeep=0,lastHtml='';
 const hm=s=>s.slice(11,16);
 const code=()=>$('stn').value;
 
@@ -130,7 +130,7 @@ async function poll(){
  fill();pick();draw();
 }
 function beep(){
- if(!audio||Date.now()-lastBeep<15000)return;lastBeep=Date.now();
+ if(!soundOn||Date.now()-lastBeep<15000)return;lastBeep=Date.now();
  for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.3;o.frequency.value=1000;g.gain.value=.3;o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2)}
 }
 function draw(){
@@ -170,7 +170,13 @@ const change=()=>{set('area',want.sec);set('stn',want.stn);fill();pick();draw()}
 $('sec').onchange=()=>{want={sec:$('sec').value,stn:''};fill();want.stn=code();change()};
 $('stn').onchange=()=>{want.stn=code();change()};
 $('lead').onchange=draw;
-$('snd').onclick=()=>{audio=audio||new AudioContext();audio.resume();lastBeep=0;beep();$('snd').textContent='Sound is on'};
+$('snd').onclick=()=>{
+ soundOn=!soundOn;
+ if(soundOn){audio=audio||new AudioContext();audio.resume();lastBeep=0;beep()}
+ else audio.suspend();  // also cuts off a beep already playing
+ $('snd').textContent=soundOn?'Sound is on (tap to mute)':'Turn sound on';
+ $('snd').setAttribute('aria-pressed',soundOn);
+};
 fetch('sections.json').then(r=>r.json()).then(j=>{
  SEC=j.sections;alias=j.aliases;
  fill();
