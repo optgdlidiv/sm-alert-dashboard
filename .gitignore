@@ -7,3 +7,4 @@ ntes_disclaimer.txt
 logs/
 .publish/
 .publish.lock
+.stop

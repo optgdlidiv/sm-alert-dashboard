@@ -16,7 +16,8 @@ Screen: https://optgdlidiv.github.io/sm-alert-dashboard/
     git pull
     .\.venv\Scripts\python.exe publish.py
 
-Or double-click `start_publisher.bat`. The first push opens a GitHub sign-in window. Keep the window open.
+Or double-click `start_publisher.bat`. To run with no window, use `start_background.bat`,
+and `stop_publisher.bat` to stop it; today's log in `logs/` shows what it is doing. The first push opens a GitHub sign-in window. Keep the window open.
 
 ## One-time: turn on the page
 

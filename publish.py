@@ -1,6 +1,6 @@
 """Office PC: read NTES for the stations in stations.txt and push live.json to the repo's "data" branch.
 
-    python publish.py          run until Ctrl+C
+    python publish.py          run until Ctrl+C (or stop_publisher.bat)
     python publish.py --once   read every station once, push, and stop
 
 The dashboard on GitHub Pages reads that file. The "data" branch always holds one commit
@@ -22,6 +22,7 @@ import ntes_fetch
 HERE = Path(__file__).resolve().parent
 OUT = HERE / ".publish"      # its own small git folder, so your checkout is never touched
 GAP = 20                     # seconds between two NTES reads
+STOP = HERE / ".stop"        # stop_publisher.bat creates this; a background run has no window to close
 
 
 def say(text):
@@ -43,7 +44,8 @@ def stations():
 
 
 def git(*args, cwd=None, check=True):
-    r = subprocess.run(["git", *args], cwd=cwd or OUT, capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["git", *args], cwd=cwd or OUT, capture_output=True, text=True, timeout=300,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))  # no flashing windows
     if check and r.returncode:
         raise RuntimeError(f"git {args[0]} failed: {(r.stderr or r.stdout).strip()[-300:]}")
     return r.stdout.strip()
@@ -114,6 +116,18 @@ def read(browser, code, state):
     return True
 
 
+def wait(seconds):
+    """Sleep, but leave at once if a stop was asked for."""
+    end = time.monotonic() + seconds
+    while True:
+        if STOP.exists():
+            raise KeyboardInterrupt
+        left = end - time.monotonic()
+        if left <= 0:
+            return
+        time.sleep(min(left, 1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", default="msedge", help="msedge or chrome")
@@ -122,6 +136,7 @@ def main():
     a = ap.parse_args()
     every = max(a.every, 2) * 60
     with Lock():
+        STOP.unlink(missing_ok=True)
         setup_git()
         keep_awake()
         say("Publisher started (keep this window open; Ctrl+C to stop)")
@@ -134,7 +149,7 @@ def main():
                     state = {c: v for c, v in state.items() if c in codes}
                     for n, code in enumerate(codes):
                         if n:
-                            time.sleep(GAP)
+                            wait(GAP)
                         try:
                             if not browser or not browser.is_connected():
                                 browser = p.chromium.launch(channel=a.channel, args=ntes_fetch.LEAN)
@@ -152,10 +167,18 @@ def main():
                             break
                     if a.once or not going:
                         break
-                    time.sleep(max(GAP, every - (time.monotonic() - started)))
+                    wait(max(GAP, every - (time.monotonic() - started)))
             except KeyboardInterrupt:
                 say("Stopped.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit as e:   # in the background nothing is on screen, so record why it ended
+        if isinstance(e.code, str):
+            say(e.code)
+        raise
+    except Exception:
+        say(traceback.format_exc())
+        raise
