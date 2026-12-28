@@ -17,7 +17,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 /* One window high: only the train list (and a long stack of alerts) scrolls. */
 main{height:100%;display:flex;flex-direction:column;gap:10px;padding:10px 16px}
 main>*{flex:none}
-header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 18px;color:#fff;background:linear-gradient(100deg,#163d7c,#2463b8);border-bottom:3px solid #f2b84b;border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.22)}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 18px;color:#fff;background:linear-gradient(100deg,#163d7c,#2463b8);border-bottom:3px solid #f2b84b;border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.22)}
 header div div{font-size:13px;opacity:.85}
 h1{font-size:clamp(18px,2.4vw,24px);margin:0}
 #clock{font:700 clamp(22px,3.4vw,34px) ui-monospace,Consolas,monospace}
@@ -27,16 +27,26 @@ select,button{font:inherit;text-transform:none;letter-spacing:normal;font-weight
 select:hover,button:hover{border-color:var(--blue)}
 select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 button{cursor:pointer}
-#status{padding:8px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid #1c8a5f}
+#status{flex:1 1 260px;min-height:40px;padding:8px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid #1c8a5f}
 #status.bad{background:var(--redbg);color:var(--red);border-color:var(--red);font-weight:700}
-#alerts{flex:0 1 auto;max-height:40%;overflow:auto;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));padding:2px}
+#alerts{flex:0 1 auto;max-height:30%;overflow:auto;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));padding:2px}
 #alerts:empty{display:none}
-.alert{border:2px solid var(--red);background:var(--redbg);color:var(--red);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pulse 1.4s ease-in-out infinite}
+.alert{border:2px solid var(--red);background:var(--redbg);color:var(--red);border-radius:12px;padding:4px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{background:#fdeae8}50%{background:#ffc9c4}}
 @media (prefers-reduced-motion:reduce){.alert{animation:none}}
-.alert b{font-size:clamp(16px,2vw,21px);display:block}
+.alert b{font-size:clamp(15px,1.5vw,19px);display:block}
 .alert button{flex:none;background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
-.scroll{flex:1 1 0;min-height:110px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.10)}
+#boards{flex:1 1 0;min-height:110px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+#boards.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+#boards.split #p-o{grid-column:1/-1}
+#boards.split.other{grid-template-rows:minmax(0,2fr) minmax(118px,1fr)}
+h2{margin:0;font-size:14px;line-height:20px;padding:4px 12px;position:sticky;top:0;z-index:1;color:#fff;background:#1d4f9f}
+#h-b{background:#0f6e62}
+#h-o{background:#6b5a2a}
+h2:not([hidden])+table th{top:28px}
+.dir{font-weight:700;margin-right:6px}
+[hidden]{display:none!important}
+.scroll{min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.10)}
 table{width:100%;border-collapse:collapse}
 th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 tbody tr:nth-child(even){background:#f6f9fe}
@@ -44,8 +54,13 @@ th{position:sticky;top:0;font-size:12px;letter-spacing:.8px;text-transform:upper
 td{font-variant-numeric:tabular-nums}
 td small{display:block;color:var(--mut)}
 .late{color:var(--red);font-weight:700}
+#boards.split th,#boards.split td{padding-left:8px;padding-right:8px}
 tbody tr.soon{background:var(--ambbg);box-shadow:inset 4px 0 var(--accent)}
 footer{font-size:12px;color:var(--mut)}
+@media (max-width:900px){
+ #boards.split{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(160px,1fr);overflow:auto}
+ #boards.split.other{grid-template-rows:none}
+}
 @media (max-width:600px){
  main{gap:6px;padding:6px}
  header div div{display:none}
@@ -56,7 +71,7 @@ footer{font-size:12px;color:var(--mut)}
  th{font-size:10px;letter-spacing:0}
  footer{font-size:10px;line-height:1.25}
 }
-@media (max-height:520px){header div div,footer{display:none}body{overflow:auto}main{height:auto;min-height:100%}.scroll{flex-basis:240px}}
+@media (max-height:520px){header div div,footer{display:none}body{overflow:auto}main{height:auto;min-height:100%}#boards{flex-basis:240px}}
 </style>
 </head>
 <body>
@@ -67,10 +82,14 @@ footer{font-size:12px;color:var(--mut)}
  <label>Station<select id="stn"></select></label>
  <label>Alert before<select id="lead"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option></select></label>
  <button id="snd">Turn sound on</button>
+ <div id="status">Loading…</div>
 </div>
-<div id="status">Loading…</div>
 <div id="alerts" aria-live="assertive"></div>
-<div class="scroll"><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="boards">
+<section class="scroll" id="p-a"><h2 id="h-a" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-a"></tbody></table></section>
+<section class="scroll" id="p-b" hidden><h2 id="h-b" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-b"></tbody></table></section>
+<section class="scroll" id="p-o" hidden><h2 id="h-o" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-o"></tbody></table></section>
+</div>
 <footer>Advisory only. Times are from NTES and may change; * means not yet confirmed. This does not replace block working, signals or control instructions. Data reaches this screen a few minutes after NTES. Acknowledgements are saved in this browser only.</footer>
 </main>
 <script>
@@ -133,6 +152,18 @@ function beep(){
  if(!soundOn||Date.now()-lastBeep<15000)return;lastBeep=Date.now();
  for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.3;o.frequency.value=1000;g.gain.value=.3;o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2)}
 }
+// UP or DN from the two ends of the run, for sections that define it. Returns '' when the ends do not
+// settle it (branch-line or unfamiliar stations), so a train is never put on the wrong side by guesswork.
+function direction(t,sec){
+ const c=sec.direction,line=sec.stations.map(codeOf);
+ const pos=x=>c.delhi.includes(x)?-1:c.north.includes(x)?line.length:line.includes(x)?line.indexOf(x):null;
+ const f=pos(t.from),to=pos(t.to),end=v=>v===-1||v===line.length;
+ if(!end(f)&&!end(to)&&(c.branch.includes(t.from)||c.branch.includes(t.to)))return'';
+ if(f!==null&&to!==null)return to>f?'UP':to<f?'DN':'';
+ if(f===-1||to===line.length)return'UP';
+ if(to===-1||f===line.length)return'DN';
+ return'';
+}
 function draw(){
  const now=new Date(),lead=+$('lead').value;
  $('clock').textContent=now.toTimeString().slice(0,8);
@@ -144,6 +175,7 @@ function draw(){
  else if(age>=STALE)msg='OLD DATA: NTES time '+hm(data.ntes_time)+', '+age+' minutes old. '+(error||'');
  else{bad=!!error;msg='NTES time '+hm(data.ntes_time)+' · '+data.trains.length+' trains in the next 2 hours'+(error?' · last refresh failed: '+error:'')}
  $('status').textContent=msg;$('status').className=bad?'bad':'';
+ const sec=SEC.find(x=>String(x.no)===want.sec),dirs=sec&&sec.direction;
  const list=(data?data.trains:[]).map(t=>{
   const a=t.arrival,d=t.departure,off=a.kind==='cancelled'||d.kind==='cancelled';
   const x=off?null:a.kind==='time'?a:d.kind==='time'?d:null;
@@ -156,14 +188,24 @@ function draw(){
   else if(a.final)state='Arrived';
   else if(mins>0){state='Due in '+mins+' min';due=mins<=lead}
   else{state='Due now, arrival not reported';due=true}
-  return{t,x,mins,key,state,due}
+  return{t,x,mins,key,state,due,dir:dirs?direction(t,sec):''}
  }).sort((p,q)=>(p.x?p.x.expected:'9').localeCompare(q.x?q.x.expected:'9'));
  const open=list.filter(e=>e.due&&!acks[e.key]);
- const html=open.map(e=>'<div class="alert"><div><b>'+esc(e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
+ const html=open.map(e=>'<div class="alert"><div><b>'+esc((e.dir?e.dir+' · ':'')+e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
  if(html!==lastHtml){lastHtml=html;$('alerts').innerHTML=html}
  if(open.length)beep();
  document.title=open.length?'('+open.length+') TRAIN DUE - '+code():'SM Alert Dashboard - '+code();
- $('rows').innerHTML=list.map(e=>'<tr class="'+(e.due?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*'):'-')+(e.x&&e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':'')+'</td><td>'+(e.x?hm(e.x.scheduled):'-')+'</td><td>'+esc(e.t.platform||'-')+'</td><td>'+esc(e.state)+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>').join('');
+ const row=e=>'<tr class="'+(e.due?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*'):'-')+(e.x&&e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':'')+'</td><td>'+(e.x?hm(e.x.scheduled):'-')+'</td><td>'+esc(e.t.platform||'-')+'</td><td>'+esc(e.state)+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>';
+ const put=(k,items,title)=>{
+  $('rows-'+k).innerHTML=items.map(row).join('')||(dirs&&data?'<tr><td colspan="5">No trains listed</td></tr>':'');
+  $('h-'+k).hidden=!title;$('h-'+k).textContent=title?title+' · '+items.length:'';
+ };
+ const other=dirs?list.filter(e=>!e.dir):[];
+ put('a',dirs?list.filter(e=>e.dir==='UP'):list,dirs?'UP  '+dirs.up:'');
+ put('b',dirs?list.filter(e=>e.dir==='DN'):[],dirs?'DN  '+dirs.dn:'');
+ put('o',other,other.length?'Branch line or direction not confirmed':'');
+ $('p-b').hidden=!dirs;$('p-o').hidden=!other.length;
+ $('boards').className=(dirs?'split':'')+(other.length?' other':'');
 }
 $('alerts').onclick=e=>{const b=e.target.closest('button');if(!b)return;acks[b.dataset.k]=new Date().toTimeString().slice(0,5);set('acks',acks);draw()};
 const change=()=>{set('area',want.sec);set('stn',want.stn);fill();pick();draw()};

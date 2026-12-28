@@ -431,7 +431,62 @@
     "PNP",
     "KUN",
     "KKDE"
-   ]
+   ],
+   "direction": {
+    "up": "ANDI → UMB",
+    "dn": "UMB → ANDI",
+    "delhi": [
+     "DLI",
+     "NDLS",
+     "NZM",
+     "ANVT",
+     "DEE",
+     "DSB",
+     "SZM",
+     "DSA",
+     "SSB",
+     "DEC",
+     "GZB",
+     "OKA",
+     "TKD",
+     "FDB",
+     "PWL"
+    ],
+    "north": [
+     "UMB",
+     "CDG",
+     "KLK",
+     "ASR",
+     "JAT",
+     "SVDK",
+     "MCTM",
+     "PTKC",
+     "PTK",
+     "JRC",
+     "JUC",
+     "LDH",
+     "DUI",
+     "PTA",
+     "FZR",
+     "FKA",
+     "BTI",
+     "SGNR",
+     "NLDM",
+     "UHL",
+     "AADR",
+     "DLPC",
+     "HSX",
+     "SINA"
+    ],
+    "branch": [
+     "JIND",
+     "ROK",
+     "GHNA",
+     "NRW",
+     "KLE",
+     "JHL"
+    ]
+   }
   },
   {
    "no": 3,
