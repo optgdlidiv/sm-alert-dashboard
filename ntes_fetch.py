@@ -11,13 +11,14 @@ import json
 import re
 import sys
 from datetime import datetime, timedelta
+from contextlib import contextmanager
 from pathlib import Path
 
-from playwright.sync_api import Error, sync_playwright
+from playwright.sync_api import Error, TimeoutError, sync_playwright
 
 URL = "https://enquiry.indianrail.gov.in/mntes/"
 HERE = Path(__file__).resolve().parent
-TIMEOUT = 60000
+TIMEOUT = 30000  # ms. A good read takes about 10 s, so longer waits only hold up the other stations.
 LEAN = ["--disable-extensions", "--disable-background-networking", "--mute-audio"]
 
 ROWS_JS = """() => {
@@ -91,14 +92,25 @@ def parse(data, code, ntes_time):
     return out
 
 
+@contextmanager
+def step(what):
+    """Name the step that timed out, so the log shows where NTES is slow."""
+    try:
+        yield
+    except TimeoutError:
+        raise PageProblem(f"NTES did not respond within {TIMEOUT // 1000} s ({what})")
+
+
 def open_live_station(page):
-    page.goto(URL, wait_until="domcontentloaded", timeout=TIMEOUT)
+    with step("opening NTES"):
+        page.goto(URL, wait_until="domcontentloaded", timeout=TIMEOUT)
     if "captcha" in page.content().lower():
         raise PageProblem("NTES is asking for a captcha")
     # The menu link is href="#", which also counts as a navigation, so match the real page.
-    with page.expect_navigation(url=lambda u: "opt=MainMenu" in u, wait_until="domcontentloaded", timeout=TIMEOUT):
-        page.locator("a[onclick*=\"onMainMenu('liveStation'\"]").first.click()
-    page.wait_for_function("typeof arrStationList !== 'undefined'", timeout=TIMEOUT)
+    with step("Live Station menu"):
+        with page.expect_navigation(url=lambda u: "opt=MainMenu" in u, wait_until="domcontentloaded", timeout=TIMEOUT):
+            page.locator("a[onclick*=\"onMainMenu('liveStation'\"]").first.click()
+        page.wait_for_function("typeof arrStationList !== 'undefined'", timeout=TIMEOUT)
 
 
 def station_list(page):
@@ -114,8 +126,9 @@ def read_station(page, code):
         raise PageProblem(f"station {code} is not in the NTES station list")
     page.fill("#jFromStationInput", f"{code} - {name}")
     page.keyboard.press("Escape")
-    with page.expect_navigation(url=lambda u: "opt=LiveStation" in u, wait_until="domcontentloaded", timeout=TIMEOUT):
-        page.locator("input[name=find][value='Get Trains']").click()
+    with step("train list"):
+        with page.expect_navigation(url=lambda u: "opt=LiveStation" in u, wait_until="domcontentloaded", timeout=TIMEOUT):
+            page.locator("input[name=find][value='Get Trains']").click()
     if "captcha" in page.content().lower():
         raise PageProblem("NTES is asking for a captcha")
     data = page.evaluate(ROWS_JS)
