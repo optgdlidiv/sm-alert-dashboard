@@ -12,7 +12,7 @@ import os
 import subprocess
 import time
 import traceback
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from playwright.sync_api import Error, sync_playwright
@@ -44,7 +44,7 @@ def stations():
 
 
 def git(*args, cwd=None, check=True):
-    r = subprocess.run(["git", *args], cwd=cwd or OUT, capture_output=True, text=True, timeout=300,
+    r = subprocess.run(["git", *args], cwd=cwd or OUT, capture_output=True, text=True, encoding="utf-8", timeout=300,
                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))  # no flashing windows
     if check and r.returncode:
         raise RuntimeError(f"git {args[0]} failed: {(r.stderr or r.stdout).strip()[-300:]}")
@@ -69,6 +69,25 @@ def push(state):
     has_commit = bool(git("rev-parse", "-q", "--verify", "HEAD", check=False))
     git("commit", "-q", "--allow-empty", "-m", "Live data", *(["--amend"] if has_commit else []))
     git("push", "-q", "-f", "origin", "HEAD:data")
+
+
+def last_published():
+    """What was published before a restart, so no station drops off the screen meanwhile.
+
+    Each keeps its real NTES time, so the screen shows it as old. Trains read more than two hours ago
+    are dropped (NTES lists only the next two hours), but the station stays listed.
+    """
+    try:
+        git("fetch", "-q", "--depth", "1", "origin", "data")
+        old = json.loads(git("show", "FETCH_HEAD:live.json"))["stations"]
+        for entry in old.values():
+            d = entry.get("data")
+            if d and datetime.now() - datetime.fromisoformat(d["ntes_time"]) > timedelta(hours=2):
+                entry["data"] = entry["error"] = None
+        return old
+    except (RuntimeError, subprocess.TimeoutExpired, OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        say(f"Starting empty, could not load the last published data: {str(e).splitlines()[0]}")
+        return {}
 
 
 class Lock:
@@ -140,7 +159,7 @@ def main():
         setup_git()
         keep_awake()
         say("Publisher started (keep this window open; Ctrl+C to stop)")
-        state, browser = {}, None
+        state, browser = last_published(), None
         with sync_playwright() as p:
             try:
                 while True:
