@@ -91,7 +91,7 @@ def parse(data, code, ntes_time):
     return out
 
 
-def read_station(page, code):
+def open_live_station(page):
     page.goto(URL, wait_until="domcontentloaded", timeout=TIMEOUT)
     if "captcha" in page.content().lower():
         raise PageProblem("NTES is asking for a captcha")
@@ -99,6 +99,16 @@ def read_station(page, code):
     with page.expect_navigation(url=lambda u: "opt=MainMenu" in u, wait_until="domcontentloaded", timeout=TIMEOUT):
         page.locator("a[onclick*=\"onMainMenu('liveStation'\"]").first.click()
     page.wait_for_function("typeof arrStationList !== 'undefined'", timeout=TIMEOUT)
+
+
+def station_list(page):
+    """Every station code NTES knows, from the Live Station search box."""
+    open_live_station(page)
+    return set(page.evaluate("arrStationList.map(s => s.code)"))
+
+
+def read_station(page, code):
+    open_live_station(page)
     name = page.evaluate("c => (arrStationList.find(s => s.code === c) || {}).name || null", code)
     if not name:
         raise PageProblem(f"station {code} is not in the NTES station list")

@@ -11,6 +11,11 @@ Advisory only: it does not replace block working, signals or control instruction
 
 Then open http://localhost:8765. Uses the installed Microsoft Edge (`--channel chrome` for Chrome).
 
+Or double-click `start_dashboard.bat`: it updates, starts and opens the dashboard.
+
+Keep the dashboard tab visible and click "Turn sound on" after opening it. Run `check_codes.py` once
+to list any station codes NTES does not know. Daily logs are in `logs/`.
+
 ## Files
 
 - `sm_dashboard.py`: local server; reads NTES for stations open in a browser, at most every 3 minutes each.
@@ -20,5 +25,5 @@ Then open http://localhost:8765. Uses the installed Microsoft Edge (`--channel c
 
 ## Status
 
-Tested on a recorded Kurukshetra page only, not yet on live NTES. Only the PC running it can open it.
+Live reading has worked on the office PC (Kurukshetra and Ghaziabad). Only the PC running it can open it.
 Whether NTES permits automated reading is not yet confirmed.

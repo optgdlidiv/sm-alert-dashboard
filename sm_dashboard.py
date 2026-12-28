@@ -7,9 +7,12 @@ Stop with Ctrl+C. A captcha stops all NTES reads until the program is restarted.
 """
 import argparse
 import json
+import os
 import re
 import threading
 import time
+import traceback
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -26,6 +29,29 @@ FILES = {"/": ("index.html", "text/html"), "/sections.json": ("sections.json", "
 lock = threading.Lock()
 wanted, state = {}, {}   # code -> last asked; code -> {"data", "error", "tried"}
 blocked = None
+
+
+def say(text):
+    """Show a line and keep it in today's log file (station codes and errors only)."""
+    print(time.strftime("%H:%M:%S"), text)
+    try:
+        (HERE / "logs").mkdir(exist_ok=True)
+        with open(HERE / "logs" / f"dashboard_{time.strftime('%Y-%m-%d')}.log", "a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%H:%M:%S')} {text}\n")
+    except OSError:
+        pass
+
+
+class Server(ThreadingHTTPServer):
+    # On Windows, address reuse would let a second copy start on the same port and double the NTES reads.
+    allow_reuse_address = os.name != "nt"
+
+
+def keep_awake():
+    """Stop Windows from sleeping while this program runs; the screen may still switch off."""
+    if os.name == "nt":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -80,7 +106,7 @@ def read(browser, code):
         s["tried"], s["error"] = time.monotonic(), error
         if data:
             s["data"] = data
-    print(time.strftime("%H:%M:%S"), code, f"NOT READ - {error}" if error else f"{len(data['trains'])} trains")
+    say(f"{code} NOT READ - {error}" if error else f"{code} {len(data['trains'])} trains")
 
 
 def main():
@@ -88,11 +114,19 @@ def main():
     ap.add_argument("--channel", default="msedge", help="msedge or chrome")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--every", type=float, default=3, help="minutes between reads of one station (minimum 2)")
+    ap.add_argument("--open", action="store_true", help="open the dashboard in the default browser")
     a = ap.parse_args()
     every = max(a.every, 2) * 60
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    try:
+        server = Server(("127.0.0.1", a.port), Handler)
+    except OSError:
+        print(f"Port {a.port} is in use. The dashboard is probably already running: http://localhost:{a.port}")
+        return
+    keep_awake()
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    print(f"Dashboard: http://localhost:{a.port}   (keep this window open; Ctrl+C to stop)")
+    say(f"Dashboard: http://localhost:{a.port}   (keep this window open; Ctrl+C to stop)")
+    if a.open:
+        webbrowser.open(f"http://localhost:{a.port}")
     with sync_playwright() as p:
         browser = None
         try:
@@ -105,14 +139,16 @@ def main():
                     if not browser or not browser.is_connected():
                         browser = p.chromium.launch(channel=a.channel, args=ntes_fetch.LEAN)
                     read(browser, code)
-                except Error as e:
-                    print("Browser problem, will retry:", str(e).splitlines()[0])
+                except Exception as e:  # keep running; the page shows the station as not read
+                    say(f"{code} problem, will retry: {str(e).splitlines()[0] if str(e) else type(e).__name__}")
+                    if not isinstance(e, Error):
+                        say(traceback.format_exc())
                     with lock:
                         state.setdefault(code, {}).update(tried=time.monotonic(), error="Browser problem on the PC")
                     browser = None
                 time.sleep(GAP)
         except KeyboardInterrupt:
-            print("Stopped.")
+            say("Stopped.")
 
 
 if __name__ == "__main__":
