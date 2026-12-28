@@ -5,47 +5,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SM Alert Dashboard - DLI Division</title>
 <style>
-:root{color-scheme:dark;--card:rgba(17,28,48,.82);--solid:#111c30;--ink:#e9eef8;--mut:#9fb0ca;--line:rgba(148,178,230,.17);--accent:#f2b84b;--red:#ff9d94;--redbg:rgba(92,20,22,.92);--amb:#ffc478;--ambbg:rgba(242,184,75,.15)}
+:root{color-scheme:light;--card:#fff;--ink:#14213a;--mut:#546381;--line:#d7e0ee;--accent:#c27400;--blue:#1d4f9f;--red:#b3261e;--redbg:#fdeae8;--ambbg:#fff2d6}
 *{box-sizing:border-box}
-html{background:#070c17}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 system-ui,Segoe UI,sans-serif}
-/* Night-sky gradient with two tracks running to the horizon. Fixed layer, drawn once. */
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:var(--ink);font:16px/1.4 system-ui,Segoe UI,sans-serif;background:#eef3fb}
+/* Pale sky with two tracks running to the horizon. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='none' stroke='%237fa6e8' stroke-opacity='.13' stroke-width='3'%3E%3Cpath d='M585 40L250 500M595 40L430 500M605 40L770 500M615 40L950 500'/%3E%3Cpath stroke-width='2' d='M573 57H600M553 85H590M520 130H575M472 195H557M400 295H530M295 440H490M600 57H627M610 85H647M625 130H680M643 195H728M670 295H800M710 440H905'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat,
- radial-gradient(900px 420px at 50% 8%,rgba(242,184,75,.10),transparent 70%),
- radial-gradient(1000px 700px at 0% 0%,rgba(52,104,214,.30),transparent 65%),
- radial-gradient(900px 700px at 100% 100%,rgba(24,150,150,.20),transparent 65%),
- linear-gradient(180deg,#0b1325,#070c17)}
-main{max-width:1040px;margin:0 auto;padding:16px}
-header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-header div div{color:var(--mut);font-size:14px}
-h1{font-size:22px;margin:0;letter-spacing:.3px}
-#clock{font:700 30px ui-monospace,Consolas,monospace;color:var(--accent);text-shadow:0 0 14px rgba(242,184,75,.4)}
-.bar{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;align-items:end}
-label{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
-select,button{font:inherit;text-transform:none;letter-spacing:normal;color:var(--ink);background:var(--solid);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:42px;max-width:100%}
-select:hover,button:hover{border-color:var(--accent)}
-select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='none' stroke='%231d4f9f' stroke-opacity='.11' stroke-width='3'%3E%3Cpath d='M585 40L250 500M595 40L430 500M605 40L770 500M615 40L950 500'/%3E%3Cpath stroke-width='2' d='M573 57H600M553 85H590M520 130H575M472 195H557M400 295H530M295 440H490M600 57H627M610 85H647M625 130H680M643 195H728M670 295H800M710 440H905'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat,
+ radial-gradient(900px 600px at 0% 0%,#dbe8ff,transparent 65%),
+ radial-gradient(900px 600px at 100% 100%,#d9f1ee,transparent 65%),
+ linear-gradient(180deg,#f7faff,#eaf0fa)}
+/* One window high: only the train list (and a long stack of alerts) scrolls. */
+main{height:100%;display:flex;flex-direction:column;gap:10px;padding:10px 16px}
+main>*{flex:none}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 18px;color:#fff;background:linear-gradient(100deg,#163d7c,#2463b8);border-bottom:3px solid #f2b84b;border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.22)}
+header div div{font-size:13px;opacity:.85}
+h1{font-size:clamp(18px,2.4vw,24px);margin:0}
+#clock{font:700 clamp(22px,3.4vw,34px) ui-monospace,Consolas,monospace}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+label{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+select,button{font:inherit;text-transform:none;letter-spacing:normal;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px;max-width:100%}
+select:hover,button:hover{border-color:var(--blue)}
+select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 button{cursor:pointer}
-#status{padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid #3fbf8f}
-#status.bad{background:var(--redbg);color:#ffd9d5;border-color:var(--red);font-weight:700}
-.alert{border:2px solid #ff5a4f;background:var(--redbg);color:#fff;border-radius:14px;padding:14px 18px;margin:12px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 6px rgba(255,90,79,.35)}50%{box-shadow:0 0 28px rgba(255,90,79,.85)}}
+#status{padding:8px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid #1c8a5f}
+#status.bad{background:var(--redbg);color:var(--red);border-color:var(--red);font-weight:700}
+#alerts{flex:0 1 auto;max-height:40%;overflow:auto;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));padding:2px}
+#alerts:empty{display:none}
+.alert{border:2px solid var(--red);background:var(--redbg);color:var(--red);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{background:#fdeae8}50%{background:#ffc9c4}}
 @media (prefers-reduced-motion:reduce){.alert{animation:none}}
-.alert b{font-size:21px;display:block}
-.alert button{background:#fff;color:#8c1410;border-color:#fff;font-weight:700}
-.scroll{overflow-x:auto;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.scroll:has(tbody:empty){display:none}
+.alert b{font-size:clamp(16px,2vw,21px);display:block}
+.alert button{flex:none;background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.scroll{flex:1 1 0;min-height:110px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.10)}
 table{width:100%;border-collapse:collapse}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:rgba(127,166,232,.08)}
-th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);background:rgba(127,166,232,.09)}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:nth-child(even){background:#f6f9fe}
+th{position:sticky;top:0;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);background:#e4edfb}
 td{font-variant-numeric:tabular-nums}
 td small{display:block;color:var(--mut)}
 .late{color:var(--red);font-weight:700}
 tbody tr.soon{background:var(--ambbg);box-shadow:inset 4px 0 var(--accent)}
-footer{font-size:13px;color:var(--mut);margin-top:16px}
+footer{font-size:12px;color:var(--mut)}
+@media (max-width:600px){
+ main{gap:6px;padding:6px}
+ header div div{display:none}
+ .bar{gap:6px}
+ select,button{min-height:36px;padding:4px 6px;font-size:14px}
+ table{font-size:13px}
+ th,td{padding:5px 3px}
+ th{font-size:10px;letter-spacing:0}
+ footer{font-size:10px;line-height:1.25}
+}
+@media (max-height:520px){header div div,footer{display:none}body{overflow:auto}main{height:auto;min-height:100%}.scroll{flex-basis:240px}}
 </style>
 </head>
 <body>
