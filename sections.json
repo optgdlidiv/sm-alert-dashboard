@@ -254,6 +254,16 @@
      "name": "Bathinda Jn",
      "type": "station"
     }
+   ],
+   "live": [
+    "SSB",
+    "NNO",
+    "BGZ",
+    "SPZ",
+    "ROK",
+    "JIND",
+    "NRW",
+    "JHL"
    ]
   },
   {
@@ -415,6 +425,12 @@
      "name": "Ambala Cantt Jn",
      "type": "station"
     }
+   ],
+   "live": [
+    "SNP",
+    "PNP",
+    "KUN",
+    "KKDE"
    ]
   },
   {
@@ -466,6 +482,12 @@
      "name": "Palwal",
      "type": "station"
     }
+   ],
+   "live": [
+    "TKD",
+    "FDB",
+    "BVH",
+    "OKA"
    ]
   },
   {
@@ -587,6 +609,12 @@
      "name": "Tapri Jn",
      "type": "station"
     }
+   ],
+   "live": [
+    "GZB",
+    "MTC",
+    "DBD",
+    "TPZ"
    ]
   },
   {
@@ -778,11 +806,16 @@
      "name": "Tapri Jn",
      "type": "station"
     }
+   ],
+   "live": [
+    "DSA",
+    "SMQL",
+    "TPZ"
    ]
   },
   {
    "no": 6,
-   "name": "DLI - RE Section: DEC - GHH - RE",
+   "name": "DEE - RE Section: DEE - GHH - RE",
    "stations": [
     {
      "code": "DLI",
@@ -879,6 +912,12 @@
      "name": "Rewari Jn",
      "type": "station"
     }
+   ],
+   "live": [
+    "DEE",
+    "GHH",
+    "PTRD",
+    "GGN"
    ]
   },
   {
@@ -1060,6 +1099,13 @@
      "name": "Anand Vihar Terminal",
      "type": "station"
     }
+   ],
+   "live": [
+    "NZM",
+    "NDLS",
+    "DLI",
+    "DEC",
+    "ANVT"
    ]
   }
  ]

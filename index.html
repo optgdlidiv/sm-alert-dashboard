@@ -91,9 +91,26 @@ let SEC=[],alias={},data=null,error=null,serverDown=false,acks=get('acks',{}),au
 const hm=s=>s.slice(11,16);
 const code=()=>$('stn').value;
 
-function fillStations(){
- const s=SEC.find(x=>String(x.no)===$('sec').value);
- $('stn').innerHTML=s.stations.filter(x=>x.type==='station').map(x=>{const c=alias[x.code]||x.code;return '<option value="'+esc(c)+'">'+esc(c+' - '+x.name)+'</option>'}).join('');
+// Only stations the office PC is publishing are offered. The chosen station always stays listed, so the
+// screen never jumps to another one by itself (for example while the publisher is restarting).
+let want={sec:String(get('area','2')),stn:get('stn','KKDE')},shown='';
+const codeOf=x=>alias[x.code]||x.code;
+const live=c=>!published||c in published.stations;
+// Each section offers the stations in its "live" list in sections.json; keep that in step with stations.txt.
+const offered=s=>s.stations.filter(x=>x.type==='station'&&s.live.includes(codeOf(x)));
+function fill(){
+ if(!SEC.length)return;
+ const secs=SEC.filter(s=>String(s.no)===want.sec||offered(s).some(x=>live(codeOf(x))));
+ const s=secs.find(x=>String(x.no)===want.sec)||secs[0];
+ if(!s)return;
+ const stns=offered(s).filter(x=>live(codeOf(x))||codeOf(x)===want.stn);
+ want.sec=String(s.no);
+ if(!stns.some(x=>codeOf(x)===want.stn))want.stn=stns.length?codeOf(stns[0]):'';
+ const so=secs.map(x=>'<option value="'+x.no+'">'+esc(x.no+'. '+x.name)+'</option>').join('');
+ const to=stns.map(x=>'<option value="'+esc(codeOf(x))+'">'+esc(codeOf(x)+' - '+x.name)+'</option>').join('');
+ // Rebuild only on a real change, so an open drop-down is not closed under the SM's hand.
+ if(so+to!==shown){shown=so+to;$('sec').innerHTML=so;$('stn').innerHTML=to}
+ $('sec').value=want.sec;$('stn').value=want.stn;
 }
 async function fetchLive(){
  for(const [url,headers] of SOURCES){
@@ -110,7 +127,7 @@ async function poll(){
  serverDown=!j;
  // Never replace newer data with an older cached copy.
  if(j&&(!published||new Date(j.published_at)>=new Date(published.published_at)))published=j;
- pick();draw();
+ fill();pick();draw();
 }
 function beep(){
  if(!audio||Date.now()-lastBeep<15000)return;lastBeep=Date.now();
@@ -149,16 +166,14 @@ function draw(){
  $('rows').innerHTML=list.map(e=>'<tr class="'+(e.due?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*'):'-')+(e.x&&e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':'')+'</td><td>'+(e.x?hm(e.x.scheduled):'-')+'</td><td>'+esc(e.t.platform||'-')+'</td><td>'+esc(e.state)+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>').join('');
 }
 $('alerts').onclick=e=>{const b=e.target.closest('button');if(!b)return;acks[b.dataset.k]=new Date().toTimeString().slice(0,5);set('acks',acks);draw()};
-const change=()=>{set('area',$('sec').value);set('stn',code());pick();draw()};
-$('sec').onchange=()=>{fillStations();change()};
-$('stn').onchange=change;
+const change=()=>{set('area',want.sec);set('stn',want.stn);fill();pick();draw()};
+$('sec').onchange=()=>{want={sec:$('sec').value,stn:''};fill();want.stn=code();change()};
+$('stn').onchange=()=>{want.stn=code();change()};
 $('lead').onchange=draw;
 $('snd').onclick=()=>{audio=audio||new AudioContext();audio.resume();lastBeep=0;beep();$('snd').textContent='Sound is on'};
 fetch('sections.json').then(r=>r.json()).then(j=>{
  SEC=j.sections;alias=j.aliases;
- $('sec').innerHTML=SEC.map(s=>'<option value="'+s.no+'">'+esc(s.no+'. '+s.name)+'</option>').join('');
- $('sec').value=get('area','2');if(!$('sec').value)$('sec').selectedIndex=0;
- fillStations();const last=get('stn','KKDE');if([...$('stn').options].some(o=>o.value===last))$('stn').value=last;
+ fill();
  poll();setInterval(poll,90000);setInterval(draw,1000);
 });
 </script>
