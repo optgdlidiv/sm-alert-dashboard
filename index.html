@@ -152,13 +152,13 @@ function beep(){
  if(!soundOn||Date.now()-lastBeep<15000)return;lastBeep=Date.now();
  for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.3;o.frequency.value=1000;g.gain.value=.3;o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2)}
 }
-// UP or DN from the two ends of the run, for sections that define it. Returns '' when the ends do not
-// settle it (branch-line or unfamiliar stations), so a train is never put on the wrong side by guesswork.
+// UP, DN or BR (branch line) from the two ends of the run, for sections that define it. Returns '' when
+// the ends do not settle it (unfamiliar stations), so a train is never put on the wrong side by guesswork.
 function direction(t,sec){
  const c=sec.direction,line=sec.stations.map(codeOf);
  const pos=x=>c.delhi.includes(x)?-1:c.north.includes(x)?line.length:line.includes(x)?line.indexOf(x):null;
  const f=pos(t.from),to=pos(t.to),end=v=>v===-1||v===line.length;
- if(!end(f)&&!end(to)&&(c.branch.includes(t.from)||c.branch.includes(t.to)))return'';
+ if(!end(f)&&!end(to)&&(c.branch.includes(t.from)||c.branch.includes(t.to)))return'BR';
  if(f!==null&&to!==null)return to>f?'UP':to<f?'DN':'';
  if(f===-1||to===line.length)return'UP';
  if(to===-1||f===line.length)return'DN';
@@ -191,7 +191,7 @@ function draw(){
   return{t,x,mins,key,state,due,dir:dirs?direction(t,sec):''}
  }).sort((p,q)=>(p.x?p.x.expected:'9').localeCompare(q.x?q.x.expected:'9'));
  const open=list.filter(e=>e.due&&!acks[e.key]);
- const html=open.map(e=>'<div class="alert"><div><b>'+esc((e.dir?e.dir+' · ':'')+e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
+ const html=open.map(e=>'<div class="alert"><div><b>'+esc((e.dir?(e.dir==='BR'?'Branch Line':e.dir)+' · ':'')+e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
  if(html!==lastHtml){lastHtml=html;$('alerts').innerHTML=html}
  if(open.length)beep();
  document.title=open.length?'('+open.length+') TRAIN DUE - '+code():'SM Alert Dashboard - '+code();
@@ -200,10 +200,11 @@ function draw(){
   $('rows-'+k).innerHTML=items.map(row).join('')||(dirs&&data?'<tr><td colspan="5">No trains listed</td></tr>':'');
   $('h-'+k).hidden=!title;$('h-'+k).textContent=title?title+' · '+items.length:'';
  };
- const other=dirs?list.filter(e=>!e.dir):[];
+ const other=dirs?list.filter(e=>e.dir!=='UP'&&e.dir!=='DN'):[];
+ const otherTitle=[other.some(e=>e.dir==='BR')&&'Branch Line',other.some(e=>!e.dir)&&'Direction not confirmed'].filter(Boolean).join(' / ');
  put('a',dirs?list.filter(e=>e.dir==='UP'):list,dirs?'UP  '+dirs.up:'');
  put('b',dirs?list.filter(e=>e.dir==='DN'):[],dirs?'DN  '+dirs.dn:'');
- put('o',other,other.length?'Branch line or direction not confirmed':'');
+ put('o',other,otherTitle);
  $('p-b').hidden=!dirs;$('p-o').hidden=!other.length;
  $('boards').className=(dirs?'split':'')+(other.length?' other':'');
 }
