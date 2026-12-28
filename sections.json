@@ -264,7 +264,55 @@
     "JIND",
     "NRW",
     "JHL"
-   ]
+   ],
+   "direction": {
+    "up": "SSB → BTI",
+    "dn": "BTI → SSB",
+    "start": [
+     "DLI",
+     "NDLS",
+     "NZM",
+     "ANVT",
+     "DEE",
+     "DSB",
+     "SZM",
+     "DSA",
+     "SSB",
+     "DEC",
+     "GZB",
+     "OKA",
+     "TKD",
+     "FDB",
+     "PWL"
+    ],
+    "end": [
+     "BTI",
+     "SGNR",
+     "FZR",
+     "FKA",
+     "DUI",
+     "PTA",
+     "LDH",
+     "JUC",
+     "ASR",
+     "JAT",
+     "SVDK",
+     "MCTM"
+    ],
+    "branch": [
+     "PNP",
+     "SNP",
+     "GHNA",
+     "BNW",
+     "HSR",
+     "HNS",
+     "KKDE",
+     "KLE",
+     "RE",
+     "JHJ"
+    ],
+    "junctions": []
+   }
   },
   {
    "no": 2,
@@ -435,7 +483,7 @@
    "direction": {
     "up": "ANDI → UMB",
     "dn": "UMB → ANDI",
-    "delhi": [
+    "start": [
      "DLI",
      "NDLS",
      "NZM",
@@ -452,7 +500,7 @@
      "FDB",
      "PWL"
     ],
-    "north": [
+    "end": [
      "UMB",
      "CDG",
      "KLK",
@@ -543,7 +591,60 @@
     "FDB",
     "BVH",
     "OKA"
-   ]
+   ],
+   "direction": {
+    "up": "NZM → PWL",
+    "dn": "PWL → NZM",
+    "start": [
+     "DLI",
+     "NDLS",
+     "NZM",
+     "ANVT",
+     "DEE",
+     "DSB",
+     "SZM",
+     "DSA",
+     "SSB",
+     "DEC",
+     "GZB",
+     "UMB",
+     "CDG",
+     "KLK",
+     "ASR",
+     "JAT",
+     "SVDK",
+     "MCTM",
+     "PTKC",
+     "PTK",
+     "JRC",
+     "JUC",
+     "LDH",
+     "FZR",
+     "FKA",
+     "NLDM",
+     "UHL",
+     "AADR",
+     "DLPC",
+     "HSX",
+     "SINA",
+     "SRE",
+     "HW",
+     "DDN",
+     "KKDE",
+     "PNP",
+     "SNP",
+     "ROK",
+     "YNRK",
+     "RKSH"
+    ],
+    "end": [
+     "PWL",
+     "MTJ",
+     "AGC"
+    ],
+    "branch": [],
+    "junctions": []
+   }
   },
   {
    "no": 4,
@@ -670,7 +771,56 @@
     "MTC",
     "DBD",
     "TPZ"
-   ]
+   ],
+   "direction": {
+    "up": "GZB → TPZ",
+    "dn": "TPZ → GZB",
+    "start": [
+     "DLI",
+     "NDLS",
+     "NZM",
+     "ANVT",
+     "DEE",
+     "DSB",
+     "SZM",
+     "DSA",
+     "SSB",
+     "DEC",
+     "GZB"
+    ],
+    "end": [
+     "TPZ",
+     "SRE",
+     "HW",
+     "DDN",
+     "YNRK",
+     "RKSH",
+     "UMB",
+     "CDG",
+     "KLK",
+     "ASR",
+     "JAT",
+     "SVDK",
+     "MCTM",
+     "PTKC",
+     "PTK",
+     "JRC",
+     "JUC",
+     "LDH",
+     "FZR",
+     "FKA",
+     "NLDM",
+     "UHL",
+     "AADR",
+     "DLPC",
+     "HSX",
+     "SINA"
+    ],
+    "branch": [],
+    "junctions": [
+     "GZB"
+    ]
+   }
   },
   {
    "no": 5,
@@ -866,7 +1016,36 @@
     "DSA",
     "SMQL",
     "TPZ"
-   ]
+   ],
+   "direction": {
+    "up": "DSA → TPZ",
+    "dn": "TPZ → DSA",
+    "start": [
+     "DLI",
+     "NDLS",
+     "NZM",
+     "ANVT",
+     "DEE",
+     "DSB",
+     "SZM",
+     "DSA",
+     "SSB",
+     "DEC",
+     "GZB"
+    ],
+    "end": [
+     "TPZ",
+     "SRE",
+     "HW",
+     "DDN",
+     "YNRK",
+     "RKSH"
+    ],
+    "branch": [],
+    "junctions": [
+     "DSA"
+    ]
+   }
   },
   {
    "no": 6,
@@ -973,7 +1152,67 @@
     "GHH",
     "PTRD",
     "GGN"
-   ]
+   ],
+   "direction": {
+    "up": "DEE → RE",
+    "dn": "RE → DEE",
+    "start": [
+     "DLI",
+     "NDLS",
+     "NZM",
+     "ANVT",
+     "DEE",
+     "DSB",
+     "SZM",
+     "DSA",
+     "SSB",
+     "DEC",
+     "GZB",
+     "UMB",
+     "CDG",
+     "KLK",
+     "ASR",
+     "JAT",
+     "SVDK",
+     "MCTM",
+     "PTKC",
+     "PTK",
+     "JRC",
+     "JUC",
+     "LDH",
+     "FZR",
+     "FKA",
+     "NLDM",
+     "UHL",
+     "AADR",
+     "DLPC",
+     "HSX",
+     "SINA",
+     "SRE",
+     "HW",
+     "DDN"
+    ],
+    "end": [
+     "RE",
+     "JP",
+     "JU",
+     "BKN",
+     "AII",
+     "ADI",
+     "BME",
+     "UDZ",
+     "SBIB",
+     "BHUJ",
+     "PBR",
+     "GIMB"
+    ],
+    "branch": [
+     "FN"
+    ],
+    "junctions": [
+     "DEE"
+    ]
+   }
   },
   {
    "no": 7,

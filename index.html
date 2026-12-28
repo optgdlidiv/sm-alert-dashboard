@@ -153,15 +153,17 @@ function beep(){
  for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.3;o.frequency.value=1000;g.gain.value=.3;o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2)}
 }
 // UP, DN or BR (branch line) from the two ends of the run, for sections that define it. Returns '' when
-// the ends do not settle it (unfamiliar stations), so a train is never put on the wrong side by guesswork.
-function direction(t,sec){
+// the ends do not settle it (unfamiliar stations). At a junction where other main lines meet, a Delhi-side
+// end alone says nothing about which line the train uses., so a train is never put on the wrong side by guesswork.
+function direction(t,sec,station){
  const c=sec.direction,line=sec.stations.map(codeOf);
- const pos=x=>c.delhi.includes(x)?-1:c.north.includes(x)?line.length:line.includes(x)?line.indexOf(x):null;
+ const pos=x=>c.start.includes(x)?-1:c.end.includes(x)?line.length:line.includes(x)?line.indexOf(x):null;
  const f=pos(t.from),to=pos(t.to),end=v=>v===-1||v===line.length;
  if(!end(f)&&!end(to)&&(c.branch.includes(t.from)||c.branch.includes(t.to)))return'BR';
  if(f!==null&&to!==null)return to>f?'UP':to<f?'DN':'';
- if(f===-1||to===line.length)return'UP';
- if(to===-1||f===line.length)return'DN';
+ const near=!(c.junctions||[]).includes(station);
+ if((near&&f===-1)||to===line.length)return'UP';
+ if((near&&to===-1)||f===line.length)return'DN';
  return'';
 }
 function draw(){
@@ -188,7 +190,7 @@ function draw(){
   else if(a.final)state='Arrived';
   else if(mins>0){state='Due in '+mins+' min';due=mins<=lead}
   else{state='Due now, arrival not reported';due=true}
-  return{t,x,mins,key,state,due,dir:dirs?direction(t,sec):''}
+  return{t,x,mins,key,state,due,dir:dirs?direction(t,sec,data.station):''}
  }).sort((p,q)=>(p.x?p.x.expected:'9').localeCompare(q.x?q.x.expected:'9'));
  const open=list.filter(e=>e.due&&!acks[e.key]);
  const html=open.map(e=>'<div class="alert"><div><b>'+esc((e.dir?(e.dir==='BR'?'Branch Line':e.dir)+' · ':'')+e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
@@ -201,7 +203,7 @@ function draw(){
   $('h-'+k).hidden=!title;$('h-'+k).textContent=title?title+' · '+items.length:'';
  };
  const other=dirs?list.filter(e=>e.dir!=='UP'&&e.dir!=='DN'):[];
- const otherTitle=[other.some(e=>e.dir==='BR')&&'Branch Line',other.some(e=>!e.dir)&&'Direction not confirmed'].filter(Boolean).join(' / ');
+ const otherTitle=[other.some(e=>e.dir==='BR')&&'Branch Line',other.some(e=>!e.dir)&&'Other line or direction not confirmed'].filter(Boolean).join(' / ');
  put('a',dirs?list.filter(e=>e.dir==='UP'):list,dirs?'UP  '+dirs.up:'');
  put('b',dirs?list.filter(e=>e.dir==='DN'):[],dirs?'DN  '+dirs.dn:'');
  put('o',other,otherTitle);
