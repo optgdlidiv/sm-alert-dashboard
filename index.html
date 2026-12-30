@@ -162,6 +162,11 @@ function beep(){
 // the ends do not settle it (unfamiliar stations). At a junction where other main lines meet, a Delhi-side
 // end alone says nothing about which line the train uses., so a train is never put on the wrong side by guesswork.
 function direction(t,sec,station){
+ const d=lineDirection(t,sec,station);
+ // lineDirection calls travel along the section's station order UP; "flip" sections number it the other way.
+ return sec.direction.flip?{UP:'DN',DN:'UP'}[d]||d:d;
+}
+function lineDirection(t,sec,station){
  const c=sec.direction,line=sec.stations.map(codeOf);
  const pos=x=>c.start.includes(x)?-1:c.end.includes(x)?line.length:line.includes(x)?line.indexOf(x):null;
  const f=pos(t.from),to=pos(t.to),end=v=>v===-1||v===line.length;

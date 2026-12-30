@@ -773,8 +773,8 @@
     "TPZ"
    ],
    "direction": {
-    "up": "GZB → TPZ",
-    "dn": "TPZ → GZB",
+    "up": "TPZ → GZB",
+    "dn": "GZB → TPZ",
     "start": [
      "DLI",
      "NDLS",
@@ -819,7 +819,8 @@
     "branch": [],
     "junctions": [
      "GZB"
-    ]
+    ],
+    "flip": true
    }
   },
   {
