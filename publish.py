@@ -18,10 +18,15 @@ from pathlib import Path
 from playwright.sync_api import Error, sync_playwright
 
 import ntes_fetch
+import train_fetch
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / ".publish"      # its own small git folder, so your checkout is never touched
 GAP = 20                     # seconds between two NTES reads
+# A train that runs through GZB is checked only around its scheduled time there.
+EARLY = timedelta(minutes=30)    # first check this long before
+LATEST = timedelta(hours=3)      # give up this long after, if it still has not passed
+RECHECK = timedelta(minutes=5)
 STOP = HERE / ".stop"        # stop_publisher.bat creates this; a background run has no window to close
 
 
@@ -62,8 +67,63 @@ def setup_git():
     git("config", "user.email", "publisher@localhost")
 
 
-def push(state):
-    body = {"published_at": datetime.now().astimezone().isoformat(timespec="seconds"), "stations": state}
+def next_train(passing, now):
+    """The passing train most in need of a check, or None. Returns (number, scheduled time, key)."""
+    try:
+        trains = json.loads((HERE / "gzb.json").read_text(encoding="utf-8-sig"))["passing"]
+    except (OSError, ValueError, KeyError):
+        return None
+    wanted, keys = [], set()
+    for t in trains:
+        for offset in (-1, 0, 1):
+            day = now.date() + timedelta(days=offset)
+            due = datetime.combine(day, datetime.strptime(t["time"], "%H:%M").time())
+            if day.weekday() not in t["days"] or not due - EARLY <= now <= due + LATEST:
+                continue
+            key = f"{t['train']} {day.isoformat()}"
+            keys.add(key)
+            last = passing.get(key, {})
+            tried = datetime.fromisoformat(last["tried"]) if "tried" in last else datetime.min
+            if not last.get("passed") and now - tried >= RECHECK:
+                wanted.append((tried, due, t["train"], key))
+    for key in [k for k in passing if k not in keys]:
+        del passing[key]
+    if not wanted:
+        return None
+    _, due, number, key = min(wanted)
+    return number, due, key
+
+
+def read_passing(browser, passing):
+    """Check one passing train. A failure keeps the last status. Returns False on a captcha."""
+    todo = next_train(passing, datetime.now())
+    if not todo:
+        return True
+    number, due, key = todo
+    wait(GAP)
+    page = browser.new_page()
+    try:
+        result, error = train_fetch.read_train(page, number, due), None
+    except (Error, ntes_fetch.PageProblem) as e:
+        result, error = None, str(e).splitlines()[0]
+    except Exception as e:   # a surprise here must not mark the station just read as failed
+        result, error = None, f"could not read the page ({type(e).__name__})"
+        say(traceback.format_exc())
+    finally:
+        page.close()
+    stamp = datetime.now().isoformat(timespec="minutes")
+    entry = passing.setdefault(key, {})
+    entry["tried"], entry["error"] = stamp, error
+    if result:
+        entry.update(result, checked=stamp)
+    say(f"{number} passing NOT READ - {error}" if error else
+        f"{number} passing: {'gone' if result['passed'] else 'due ' + result['expected'][11:]}")
+    return not (error and "captcha" in error.lower())
+
+
+def push(state, passing):
+    body = {"published_at": datetime.now().astimezone().isoformat(timespec="seconds"), "stations": state,
+            "passing": passing}
     (OUT / "live.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     git("add", "live.json")
     has_commit = bool(git("rev-parse", "-q", "--verify", "HEAD", check=False))
@@ -159,7 +219,7 @@ def main():
         setup_git()
         keep_awake()
         say("Publisher started (keep this window open; Ctrl+C to stop)")
-        state, browser = last_published(), None
+        state, passing, browser = last_published(), {}, None
         with sync_playwright() as p:
             try:
                 while True:
@@ -173,13 +233,15 @@ def main():
                             if not browser or not browser.is_connected():
                                 browser = p.chromium.launch(channel=a.channel, args=ntes_fetch.LEAN)
                             going = read(browser, code, state)
+                            if going:
+                                going = read_passing(browser, passing)
                         except Exception as e:  # keep running; the page shows the station as not read
                             say(f"{code} problem, will retry: {type(e).__name__}")
                             say(traceback.format_exc())
                             state.setdefault(code, {"data": None})["error"] = "Browser problem on the office PC"
                             browser = None
                         try:
-                            push(state)
+                            push(state, passing)
                         except (RuntimeError, subprocess.TimeoutExpired, OSError) as e:
                             say(f"NOT PUSHED - {e}")
                         if not going:

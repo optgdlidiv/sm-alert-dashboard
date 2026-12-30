@@ -194,25 +194,36 @@ function lineDirection(t,sec,station){
 const ROUTES={MTC:'MTC side',MB:'MB side',CYZ:'CYZ side',GZB:'GZB only'},WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const istDay=(now,offset)=>new Date(now.getTime()+19800000+offset*864e5).toISOString().slice(0,10);
 const weekday=day=>(new Date(day).getUTCDay()+6)%7;
-// Trains that run through without stopping, from their scheduled times. No live running, so no alarm.
+// Trains that run through without stopping. The office PC checks them around their scheduled time only;
+// without a recent check the scheduled time is shown, marked as such. No alarm for these.
 function passingDue(now){
- const out=[];
+ const out=[],feed=(published&&published.passing)||{};
  for(const offset of[-1,0,1]){
   const day=istDay(now,offset),wd=weekday(day);
   for(const t of gzb.passing){
    if(!t.days.includes(wd))continue;
-   const mins=Math.ceil((ist(day+'T'+t.time+':00')-now)/60000);
-   if(mins>=-30&&mins<=120)out.push({t,mins});
+   const l=feed[t.train+' '+day],fresh=l&&l.checked&&(l.passed||now-ist(l.checked+':00')<20*60000)?l:null;
+   const at=fresh&&!fresh.passed?ist(fresh.expected+':00'):ist(day+'T'+t.time+':00');
+   const mins=Math.ceil((at-now)/60000);
+   // A late train that is being followed stays listed until NTES shows it has passed.
+   if((mins>=-30&&mins<=120)||(fresh&&!fresh.passed&&mins>=-180&&mins<=120))out.push({t,mins,at,live:fresh});
   }
  }
- return out.sort((a,b)=>a.mins-b.mins);
+ return out.sort((a,b)=>a.at-b.at);
+}
+function passingCells(e){
+ const l=e.live,hhmm=d=>new Date(d.getTime()+19800000).toISOString().slice(11,16);
+ const due=e.mins>0?'Due in '+e.mins+' min':e.mins===0?'Due now':'Time passed '+(-e.mins)+' min ago';
+ if(!l)return'<td>'+esc(e.t.time)+'<small>scheduled</small></td><td>'+due+'<small>not live</small></td>';
+ if(l.passed)return'<td>'+esc(e.t.time)+'<small>scheduled</small></td><td>Passed GZB<small>checked '+hm(l.checked)+'</small></td>';
+ return'<td>'+hhmm(e.at)+'*'+(l.delay>0?'<small class="late">late '+l.delay+' min</small>':'')+'<small>sch. '+esc(e.t.time)+'</small></td><td>'+(l.at_station?'At GZB':due)+'<small>'+esc(l.position||'')+'</small><small>checked '+hm(l.checked)+'</small></td>';
 }
 const who=t=>'<td><b>'+esc(t.train)+'</b> '+esc(t.name)+'<small>'+esc((t.from||'')+' → '+(t.to||''))+'</small></td>';
 function drawGzb(list,now,lead){
  const wd=weekday(istDay(now,0)),passing=passingDue(now);
  const today=(r,d)=>gzb.counts.filter(c=>c.route===r&&c.dir===d).reduce((n,c)=>n+c.days[wd],0);
- $('t-pass').textContent='Passing trains · '+passing.filter(e=>e.mins>=0).length;
- const items=view==='pass'?passing.map(e=>({...e,...routeOf(e.t.train),row:'<tr class="'+(e.mins>=0&&e.mins<=lead?'soon':'')+'">'+who(e.t)+'<td>'+esc(e.t.time)+'<small>scheduled</small></td><td>'+(e.mins>0?'Due in '+e.mins+' min':e.mins===0?'Due now':'Time passed '+(-e.mins)+' min ago')+'</td></tr>'}))
+ $('t-pass').textContent='Passing trains · '+passing.filter(e=>e.mins>=0&&!(e.live&&e.live.passed)).length;
+ const items=view==='pass'?passing.map(e=>({...e,...routeOf(e.t.train),row:'<tr class="'+(e.mins>=0&&e.mins<=lead&&!(e.live&&e.live.passed)?'soon':'')+'">'+who(e.t)+passingCells(e)+'</tr>'}))
   :list.map(e=>({...e,row:'<tr class="'+(e.due?'soon':'')+'">'+who(e.t)+'<td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*')+(e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':''):'-')+'</td><td>'+esc(e.state)+(e.t.platform?'<small>PF '+esc(e.t.platform)+'</small>':'')+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>'}));
  for(const r in ROUTES){
   const mine=items.filter(e=>e.route===r);

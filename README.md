@@ -12,7 +12,8 @@ Screen: https://optgdlidiv.github.io/sm-alert-dashboard/
 3. The GitHub Pages screen reads that file and alerts.
 
 `gzb.json` splits GZB by route (MTC, MB, CYZ, GZB only) with UP/DN, train counts per weekday and the
-scheduled times of trains that pass without stopping. Passing trains are marked as not live.
+scheduled times of trains that pass without stopping. The publisher checks each passing train on NTES from 30 minutes before its
+scheduled time until it has passed (`train_fetch.py`; test one with `python train_fetch.py 12566`).
 
 ## Office PC (PowerShell, in this folder)
 
