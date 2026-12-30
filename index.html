@@ -45,6 +45,9 @@ h2{margin:0;font-size:14px;line-height:20px;padding:4px 12px;position:sticky;top
 #h-o{background:#6b5a2a}
 h2:not([hidden])+table th{top:28px}
 .dir{font-weight:700;margin-right:6px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap}
+#tabs button[aria-pressed=true]{background:#1d4f9f;border-color:#1d4f9f;color:#fff}
+#h-in{background:#1d4f9f}#h-out{background:#0f6e62}
 [hidden]{display:none!important}
 .scroll{min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.10)}
 table{width:100%;border-collapse:collapse}
@@ -85,7 +88,10 @@ footer{font-size:12px;color:var(--mut)}
  <div id="status">Loading…</div>
 </div>
 <div id="alerts" aria-live="assertive"></div>
+<div id="tabs" hidden><button id="t-live" aria-pressed="true">Stopping trains (live)</button><button id="t-pass" aria-pressed="false">Passing trains</button></div>
 <div id="boards">
+<section class="scroll" id="p-in" hidden><h2 id="h-in"></h2><table><thead><tr><th>Train</th><th>Sch. time</th><th>State</th></tr></thead><tbody id="rows-in"></tbody></table></section>
+<section class="scroll" id="p-out" hidden><h2 id="h-out"></h2><table><thead><tr><th>Train</th><th>Sch. time</th><th>State</th></tr></thead><tbody id="rows-out"></tbody></table></section>
 <section class="scroll" id="p-a"><h2 id="h-a" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-a"></tbody></table></section>
 <section class="scroll" id="p-b" hidden><h2 id="h-b" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-b"></tbody></table></section>
 <section class="scroll" id="p-o" hidden><h2 id="h-o" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-o"></tbody></table></section>
@@ -105,7 +111,7 @@ const REPO='optgdlidiv/sm-alert-dashboard';
 const SOURCES=[['https://api.github.com/repos/'+REPO+'/contents/live.json?ref=data',{Accept:'application/vnd.github.raw+json'}],
  ['https://raw.githubusercontent.com/'+REPO+'/data/live.json',{}]];
 const ist=s=>new Date(s+'+05:30');
-let published=null;
+let published=null,passing={},showPass=false;
 let SEC=[],alias={},data=null,error=null,serverDown=false,acks=get('acks',{}),audio=null,soundOn=false,lastBeep=0,lastHtml='';
 const hm=s=>s.slice(11,16);
 const code=()=>$('stn').value;
@@ -166,6 +172,34 @@ function direction(t,sec,station){
  if((near&&to===-1)||f===line.length)return'DN';
  return'';
 }
+// Trains that run through without stopping, from their scheduled times. No live running, so no alarm.
+function passingDue(list,now){
+ const out=[];
+ for(const offset of[-1,0,1]){
+  const day=new Date(now.getTime()+19800000+offset*864e5).toISOString().slice(0,10),wd=(new Date(day).getUTCDay()+6)%7;
+  for(const t of list){
+   if(!t.days.includes(wd))continue;
+   const mins=Math.ceil((ist(day+'T'+t.time+':00')-now)/60000);
+   if(mins>=-30&&mins<=120)out.push({t,mins});
+  }
+ }
+ return out.sort((a,b)=>a.mins-b.mins);
+}
+function drawPassing(now,lead){
+ const p=passing[code()];
+ if(!p)showPass=false;
+ $('tabs').hidden=!p;
+ const due=p?passingDue(p.trains,now):[];
+ $('t-pass').textContent='Passing trains · '+due.filter(e=>e.mins>=0).length;
+ $('t-live').setAttribute('aria-pressed',!showPass);$('t-pass').setAttribute('aria-pressed',showPass);
+ for(const k of['in','out']){
+  $('p-'+k).hidden=!showPass;
+  if(!showPass)continue;
+  const items=due.filter(e=>e.t.leg===k);
+  $('h-'+k).textContent=p.legs[k]+' · scheduled, not live';
+  $('rows-'+k).innerHTML=items.map(e=>'<tr class="'+(e.mins>=0&&e.mins<=lead?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+esc(e.t.time)+'</td><td>'+(e.mins>0?'Due in '+e.mins+' min':e.mins===0?'Due now':'Time passed '+(-e.mins)+' min ago')+'</td></tr>').join('')||'<tr><td colspan="3">None in the next 2 hours</td></tr>';
+ }
+}
 function draw(){
  const now=new Date(),lead=+$('lead').value;
  $('clock').textContent=now.toTimeString().slice(0,8);
@@ -208,13 +242,19 @@ function draw(){
  put('b',dirs?list.filter(e=>e.dir==='DN'):[],dirs?'DN  '+dirs.dn:'');
  put('o',other,otherTitle);
  $('p-b').hidden=!dirs;$('p-o').hidden=!other.length;
- $('boards').className=(dirs?'split':'')+(other.length?' other':'');
+ drawPassing(now,lead);
+ $('boards').className=showPass?'split':(dirs?'split':'')+(other.length?' other':'');
+ if(showPass)for(const k of['a','b','o'])$('p-'+k).hidden=true;
+ else $('p-a').hidden=false;
 }
 $('alerts').onclick=e=>{const b=e.target.closest('button');if(!b)return;acks[b.dataset.k]=new Date().toTimeString().slice(0,5);set('acks',acks);draw()};
 const change=()=>{set('area',want.sec);set('stn',want.stn);fill();pick();draw()};
 $('sec').onchange=()=>{want={sec:$('sec').value,stn:''};fill();want.stn=code();change()};
 $('stn').onchange=()=>{want.stn=code();change()};
 $('lead').onchange=draw;
+$('t-live').onclick=()=>{showPass=false;draw()};
+$('t-pass').onclick=()=>{showPass=true;draw()};
+fetch('passing.json').then(r=>r.json()).then(j=>{passing=j;draw()}).catch(()=>{});
 $('snd').onclick=()=>{
  soundOn=!soundOn;
  if(soundOn){audio=audio||new AudioContext();audio.resume();lastBeep=0;beep()}

@@ -11,6 +11,9 @@ Screen: https://optgdlidiv.github.io/sm-alert-dashboard/
 2. It pushes `live.json` to the `data` branch (one commit, overwritten each time).
 3. The GitHub Pages screen reads that file and alerts.
 
+`passing.json` lists trains that run through GZB without stopping, with their scheduled time and days.
+The screen shows them in a separate tab, marked as not live.
+
 ## Office PC (PowerShell, in this folder)
 
     git pull
