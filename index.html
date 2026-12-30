@@ -47,7 +47,16 @@ h2:not([hidden])+table th{top:28px}
 .dir{font-weight:700;margin-right:6px}
 #tabs{display:flex;gap:8px;flex-wrap:wrap}
 #tabs button[aria-pressed=true]{background:#1d4f9f;border-color:#1d4f9f;color:#fff}
-#h-in{background:#1d4f9f}#h-out{background:#0f6e62}
+#h-MB{background:#0f6e62}#h-CYZ{background:#6b3f8f}#h-GZB{background:#6b5a2a}
+#boards.gzb{grid-template-columns:repeat(4,minmax(0,1fr))}
+#boards.gzb.one{grid-template-columns:minmax(0,1fr)}
+.gz th,.gz td{padding:5px 7px;font-size:14px}
+tr.grp td{background:#e4edfb!important;font-weight:700;color:#1d4f9f;padding-top:3px;padding-bottom:3px}
+#p-c th,#p-c td{padding:5px 8px;font-size:14px;text-align:center}
+#p-c td:first-child,#p-c th:first-child{text-align:left}
+#p-c .today{background:#fff2d6;font-weight:700}
+@media (max-width:1100px){#boards.gzb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#boards.gzb{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(150px,1fr);overflow:auto}#boards.gzb.one{grid-auto-rows:minmax(0,1fr)}#p-c th,#p-c td{padding:3px 2px;font-size:11px}}
 [hidden]{display:none!important}
 .scroll{min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(29,79,159,.10)}
 table{width:100%;border-collapse:collapse}
@@ -88,10 +97,13 @@ footer{font-size:12px;color:var(--mut)}
  <div id="status">Loading…</div>
 </div>
 <div id="alerts" aria-live="assertive"></div>
-<div id="tabs" hidden><button id="t-live" aria-pressed="true">Stopping trains (live)</button><button id="t-pass" aria-pressed="false">Passing trains</button></div>
+<div id="tabs" hidden><button id="t-live" aria-pressed="true">Stopping trains (live)</button><button id="t-pass" aria-pressed="false">Passing trains</button><button id="t-count" aria-pressed="false">Train counts</button></div>
 <div id="boards">
-<section class="scroll" id="p-in" hidden><h2 id="h-in"></h2><table><thead><tr><th>Train</th><th>Sch. time</th><th>State</th></tr></thead><tbody id="rows-in"></tbody></table></section>
-<section class="scroll" id="p-out" hidden><h2 id="h-out"></h2><table><thead><tr><th>Train</th><th>Sch. time</th><th>State</th></tr></thead><tbody id="rows-out"></tbody></table></section>
+<section class="scroll gz" id="p-MTC" hidden><h2 id="h-MTC"></h2><table><thead><tr><th>Train</th><th>Time</th><th>State</th></tr></thead><tbody id="rows-MTC"></tbody></table></section>
+<section class="scroll gz" id="p-MB" hidden><h2 id="h-MB"></h2><table><thead><tr><th>Train</th><th>Time</th><th>State</th></tr></thead><tbody id="rows-MB"></tbody></table></section>
+<section class="scroll gz" id="p-CYZ" hidden><h2 id="h-CYZ"></h2><table><thead><tr><th>Train</th><th>Time</th><th>State</th></tr></thead><tbody id="rows-CYZ"></tbody></table></section>
+<section class="scroll gz" id="p-GZB" hidden><h2 id="h-GZB"></h2><table><thead><tr><th>Train</th><th>Time</th><th>State</th></tr></thead><tbody id="rows-GZB"></tbody></table></section>
+<section class="scroll" id="p-c" hidden><table><thead id="counts-head"></thead><tbody id="rows-c"></tbody></table></section>
 <section class="scroll" id="p-a"><h2 id="h-a" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-a"></tbody></table></section>
 <section class="scroll" id="p-b" hidden><h2 id="h-b" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-b"></tbody></table></section>
 <section class="scroll" id="p-o" hidden><h2 id="h-o" hidden></h2><table><thead><tr><th>Train</th><th>Expected</th><th>Scheduled</th><th>PF</th><th>State</th></tr></thead><tbody id="rows-o"></tbody></table></section>
@@ -111,7 +123,7 @@ const REPO='optgdlidiv/sm-alert-dashboard';
 const SOURCES=[['https://api.github.com/repos/'+REPO+'/contents/live.json?ref=data',{Accept:'application/vnd.github.raw+json'}],
  ['https://raw.githubusercontent.com/'+REPO+'/data/live.json',{}]];
 const ist=s=>new Date(s+'+05:30');
-let published=null,passing={},showPass=false;
+let published=null,gzb=null,view='live';
 let SEC=[],alias={},data=null,error=null,serverDown=false,acks=get('acks',{}),audio=null,soundOn=false,lastBeep=0,lastHtml='';
 const hm=s=>s.slice(11,16);
 const code=()=>$('stn').value;
@@ -177,12 +189,17 @@ function lineDirection(t,sec,station){
  if((near&&to===-1)||f===line.length)return'DN';
  return'';
 }
+// GZB is split by the far side of each train's route (MTC, MB, CYZ, or starting/ending at GZB).
+// Route, UP/DN and counts come from gzb.json, made from the owner's train list.
+const ROUTES={MTC:'MTC side',MB:'MB side',CYZ:'CYZ side',GZB:'GZB only'},WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const istDay=(now,offset)=>new Date(now.getTime()+19800000+offset*864e5).toISOString().slice(0,10);
+const weekday=day=>(new Date(day).getUTCDay()+6)%7;
 // Trains that run through without stopping, from their scheduled times. No live running, so no alarm.
-function passingDue(list,now){
+function passingDue(now){
  const out=[];
  for(const offset of[-1,0,1]){
-  const day=new Date(now.getTime()+19800000+offset*864e5).toISOString().slice(0,10),wd=(new Date(day).getUTCDay()+6)%7;
-  for(const t of list){
+  const day=istDay(now,offset),wd=weekday(day);
+  for(const t of gzb.passing){
    if(!t.days.includes(wd))continue;
    const mins=Math.ceil((ist(day+'T'+t.time+':00')-now)/60000);
    if(mins>=-30&&mins<=120)out.push({t,mins});
@@ -190,21 +207,24 @@ function passingDue(list,now){
  }
  return out.sort((a,b)=>a.mins-b.mins);
 }
-function drawPassing(now,lead){
- const p=passing[code()];
- if(!p)showPass=false;
- $('tabs').hidden=!p;
- const due=p?passingDue(p.trains,now):[];
- $('t-pass').textContent='Passing trains · '+due.filter(e=>e.mins>=0).length;
- $('t-live').setAttribute('aria-pressed',!showPass);$('t-pass').setAttribute('aria-pressed',showPass);
- for(const k of['in','out']){
-  $('p-'+k).hidden=!showPass;
-  if(!showPass)continue;
-  const items=due.filter(e=>e.t.leg===k);
-  $('h-'+k).textContent=p.legs[k]+' · scheduled, not live';
-  $('rows-'+k).innerHTML=items.map(e=>'<tr class="'+(e.mins>=0&&e.mins<=lead?'soon':'')+'"><td><b>'+esc(e.t.train)+'</b> '+esc(e.t.name)+'<small>'+esc((e.t.from||'')+' → '+(e.t.to||''))+'</small></td><td>'+esc(e.t.time)+'</td><td>'+(e.mins>0?'Due in '+e.mins+' min':e.mins===0?'Due now':'Time passed '+(-e.mins)+' min ago')+'</td></tr>').join('')||'<tr><td colspan="3">None in the next 2 hours</td></tr>';
+const who=t=>'<td><b>'+esc(t.train)+'</b> '+esc(t.name)+'<small>'+esc((t.from||'')+' → '+(t.to||''))+'</small></td>';
+function drawGzb(list,now,lead){
+ const wd=weekday(istDay(now,0)),passing=passingDue(now);
+ const today=(r,d)=>gzb.counts.filter(c=>c.route===r&&c.dir===d).reduce((n,c)=>n+c.days[wd],0);
+ $('t-pass').textContent='Passing trains · '+passing.filter(e=>e.mins>=0).length;
+ const items=view==='pass'?passing.map(e=>({...e,...routeOf(e.t.train),row:'<tr class="'+(e.mins>=0&&e.mins<=lead?'soon':'')+'">'+who(e.t)+'<td>'+esc(e.t.time)+'<small>scheduled</small></td><td>'+(e.mins>0?'Due in '+e.mins+' min':e.mins===0?'Due now':'Time passed '+(-e.mins)+' min ago')+'</td></tr>'}))
+  :list.map(e=>({...e,row:'<tr class="'+(e.due?'soon':'')+'">'+who(e.t)+'<td>'+(e.x?hm(e.x.expected)+(e.x.final?'':'*')+(e.x.late_min?'<small class="late">late '+e.x.late_min+' min</small>':''):'-')+'</td><td>'+esc(e.state)+(e.t.platform?'<small>PF '+esc(e.t.platform)+'</small>':'')+(acks[e.key]?'<small>Acknowledged '+esc(acks[e.key])+'</small>':'')+'</td></tr>'}));
+ for(const r in ROUTES){
+  const mine=items.filter(e=>e.route===r);
+  $('h-'+r).textContent=ROUTES[r]+' · today UP '+today(r,'UP')+', DN '+today(r,'DN');
+  const group=(title,rows)=>'<tr class="grp"><td colspan="3">'+title+'</td></tr>'+(rows.map(e=>e.row).join('')||'<tr><td colspan="3">'+(view==='pass'||data?'None in the next 2 hours':'No live data')+'</td></tr>');
+  const unknown=mine.filter(e=>!e.dir);
+  $('rows-'+r).innerHTML=group(r==='GZB'?'UP · starts at GZB':'UP · towards GZB',mine.filter(e=>e.dir==='UP'))+group(r==='GZB'?'DN · ends at GZB':'DN · from GZB',mine.filter(e=>e.dir==='DN'))+(unknown.length?group('Not in your train list',unknown):'');
  }
+ $('counts-head').innerHTML='<tr><th>Route</th><th>Group</th><th>Pass</th><th>Stop</th><th>Start</th><th>End</th><th>Total</th>'+WEEK.map((d,i)=>'<th class="'+(i===wd?'today':'')+'">'+d+'</th>').join('')+'</tr>';
+ $('rows-c').innerHTML=gzb.counts.map(c=>'<tr><td>'+esc(c.sheet+' ('+c.dir+')')+'</td><td>'+esc(c.group)+'</td>'+c.kinds.map(n=>'<td>'+n+'</td>').join('')+'<td><b>'+c.total+'</b></td>'+c.days.map((n,i)=>'<td class="'+(i===wd?'today':'')+'">'+n+'</td>').join('')+'</tr>').join('');
 }
+const routeOf=train=>{const g=gzb.trains[train];return g?{route:g[0],dir:g[1]}:{route:'GZB',dir:''}};
 function draw(){
  const now=new Date(),lead=+$('lead').value;
  $('clock').textContent=now.toTimeString().slice(0,8);
@@ -217,6 +237,7 @@ function draw(){
  else{bad=!!error;msg='NTES time '+hm(data.ntes_time)+' · '+data.trains.length+' trains in the next 2 hours'+(error?' · last refresh failed: '+error:'')}
  $('status').textContent=msg;$('status').className=bad?'bad':'';
  const sec=SEC.find(x=>String(x.no)===want.sec),dirs=sec&&sec.direction;
+ const atGzb=code()==='GZB'&&!!gzb;
  const list=(data?data.trains:[]).map(t=>{
   const a=t.arrival,d=t.departure,off=a.kind==='cancelled'||d.kind==='cancelled';
   const x=off?null:a.kind==='time'?a:d.kind==='time'?d:null;
@@ -229,10 +250,10 @@ function draw(){
   else if(a.final)state='Arrived';
   else if(mins>0){state='Due in '+mins+' min';due=mins<=lead}
   else{state='Due now, arrival not reported';due=true}
-  return{t,x,mins,key,state,due,dir:dirs?direction(t,sec,data.station):''}
+  return{t,x,mins,key,state,due,...(atGzb?routeOf(t.train):{dir:dirs?direction(t,sec,data.station):''})}
  }).sort((p,q)=>(p.x?p.x.expected:'9').localeCompare(q.x?q.x.expected:'9'));
  const open=list.filter(e=>e.due&&!acks[e.key]);
- const html=open.map(e=>'<div class="alert"><div><b>'+esc((e.dir?(e.dir==='BR'?'Branch Line':e.dir)+' · ':'')+e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
+ const html=open.map(e=>'<div class="alert"><div><b>'+esc((e.dir?(e.dir==='BR'?'Branch Line':e.dir)+' · ':'')+(e.route?ROUTES[e.route]+' · ':'')+e.t.train+' '+e.t.name)+' will stop here</b>'+esc(e.state)+' · expected '+hm(e.x.expected)+(e.x.late_min?' · late '+e.x.late_min+' min':'')+(e.t.platform?' · PF '+esc(e.t.platform):'')+'</div><button data-k="'+esc(e.key)+'">Acknowledge</button></div>').join('');
  if(html!==lastHtml){lastHtml=html;$('alerts').innerHTML=html}
  if(open.length)beep();
  document.title=open.length?'('+open.length+') TRAIN DUE - '+code():'SM Alert Dashboard - '+code();
@@ -247,19 +268,24 @@ function draw(){
  put('b',dirs?list.filter(e=>e.dir==='DN'):[],dirs?'DN  '+dirs.dn:'');
  put('o',other,otherTitle);
  $('p-b').hidden=!dirs;$('p-o').hidden=!other.length;
- drawPassing(now,lead);
- $('boards').className=showPass?'split':(dirs?'split':'')+(other.length?' other':'');
- if(showPass)for(const k of['a','b','o'])$('p-'+k).hidden=true;
- else $('p-a').hidden=false;
+ if(!atGzb)view='live';
+ $('tabs').hidden=!atGzb;
+ for(const[id,v]of[['t-live','live'],['t-pass','pass'],['t-count','count']])$(id).setAttribute('aria-pressed',view===v);
+ for(const r in ROUTES)$('p-'+r).hidden=!atGzb||view==='count';
+ $('p-c').hidden=view!=='count';
+ if(atGzb){
+  for(const k of['a','b','o'])$('p-'+k).hidden=true;
+  drawGzb(list,now,lead);
+ }else $('p-a').hidden=false;
+ $('boards').className=atGzb?(view==='count'?'gzb one':'gzb'):(dirs?'split':'')+(other.length?' other':'');
 }
 $('alerts').onclick=e=>{const b=e.target.closest('button');if(!b)return;acks[b.dataset.k]=new Date().toTimeString().slice(0,5);set('acks',acks);draw()};
 const change=()=>{set('area',want.sec);set('stn',want.stn);fill();pick();draw()};
 $('sec').onchange=()=>{want={sec:$('sec').value,stn:''};fill();want.stn=code();change()};
 $('stn').onchange=()=>{want.stn=code();change()};
 $('lead').onchange=draw;
-$('t-live').onclick=()=>{showPass=false;draw()};
-$('t-pass').onclick=()=>{showPass=true;draw()};
-fetch('passing.json').then(r=>r.json()).then(j=>{passing=j;draw()}).catch(()=>{});
+for(const[id,v]of[['t-live','live'],['t-pass','pass'],['t-count','count']])$(id).onclick=()=>{view=v;draw()};
+fetch('gzb.json').then(r=>r.json()).then(j=>{gzb=j;draw()}).catch(()=>{});
 $('snd').onclick=()=>{
  soundOn=!soundOn;
  if(soundOn){audio=audio||new AudioContext();audio.resume();lastBeep=0;beep()}
