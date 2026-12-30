@@ -85,12 +85,13 @@ def next_train(passing, now):
             last = passing.get(key, {})
             tried = datetime.fromisoformat(last["tried"]) if "tried" in last else datetime.min
             if not last.get("passed") and now - tried >= RECHECK:
-                wanted.append((tried, due, t["train"], key))
+                # Trains due around now come first; older ones wait for a free turn.
+                wanted.append((abs(due - now) > EARLY, tried, abs(due - now), due, t["train"], key))
     for key in [k for k in passing if k not in keys]:
         del passing[key]
     if not wanted:
         return None
-    _, due, number, key = min(wanted)
+    *_, due, number, key = min(wanted)
     return number, due, key
 
 
