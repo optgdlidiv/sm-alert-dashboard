@@ -77,13 +77,17 @@ def status(runs, due, station="GZB"):
     done = [r for r in rows[:g] if r["stop"] and left(r)]
     passed = (cur is not None and (cur > g or (cur == g and "Departed" in seen))
               or any(r["stop"] and len(r.get("arr") or []) > 1 and not r["arr"][1].endswith("*") for r in rows[g + 1:]))
-    # Delay at the last stop left; before the start, NTES's expected departure from the first stop.
-    ref = done[-1] if done else next((r for r in rows[:g] if r["stop"] and len(r.get("dep") or []) > 1), None)
+    # Delay at the last stop left. Without one, NTES's expected time: departure from a stop behind, or
+    # (when NTES has not yet reported the departure, shown as "--") arrival at the next stop ahead.
+    known = lambda r, side: r["stop"] and len(r.get(side) or []) > 1
+    ref, side = (done[-1] if done else next((r for r in rows[:g] if known(r, "dep")), None)), "dep"
+    if ref is None:
+        ref, side = next((r for r in rows[g + 1:] if known(r, "arr")), None), "arr"
     if ref is None and not passed:
         raise PageProblem("NTES shows no running time for this train")
-    delay = int((when(ref["dep"][1], due) - when(ref["dep"][0], due)).total_seconds() // 60) if ref else 0
+    delay = int((when(ref[side][1], due) - when(ref[side][0], due)).total_seconds() // 60) if ref else 0
     if not position and not done and not passed:
-        position = "Not started"
+        position = "No departure reported yet"
     return {"passed": bool(passed), "at_station": bool(cur == g and not passed), "delay": delay,
             "position": position, "expected": (due + timedelta(minutes=delay)).isoformat(timespec="minutes")}
 
